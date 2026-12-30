@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 会改模型，不会过日子。｜口播逐字稿 v08 · 提词可视化</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ===== 基础变量 ===== */
+:root{
+  --ink:#1C1B19;--ink2:#2B2926;--body:#4A463F;--muted:#8A8375;
+  --paper:#F2EDE4;--paper2:#E9E1D2;--card:#FBF8F1;
+  --gold:#C8971F;--gold2:#A9791A;--red:#BE4A34;
+  --line:rgba(28,27,25,.14);--line-soft:rgba(28,27,25,.08);
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  --max:1680px;
+}
+@media(min-width:2200px){:root{--max:1960px}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.75;letter-spacing:.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--gold);color:#fff}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:99;transition:width .1s linear}
+
+/* ===== 刊头 ===== */
+.masthead{display:flex;justify-content:space-between;align-items:center;max-width:var(--max);margin:0 auto;padding:26px clamp(20px,3vw,48px) 16px;font-size:12px;letter-spacing:.22em;color:var(--muted)}
+.masthead b{font-weight:500;color:var(--ink);letter-spacing:.18em}
+.masthead .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:10px;vertical-align:1px}
+
+/* ===== Hero ===== */
+.hero{max-width:var(--max);margin:0 auto;padding:36px clamp(20px,3vw,48px) 64px;display:grid;grid-template-columns:1.35fr .65fr;gap:56px;align-items:end}
+.kicker{display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.24em;color:var(--gold2);font-weight:500;margin-bottom:24px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--gold)}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(40px,5.2vw,74px);line-height:1.16;letter-spacing:.01em;margin-bottom:24px}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero .deck{font-size:clamp(16px,1.35vw,18.5px);color:var(--body);max-width:33em;line-height:1.9;margin-bottom:30px}
+.meta-row{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta-row div{flex:1 1 22%;min-width:110px;padding:14px 0 14px 10px;border-right:1px solid var(--line-soft)}
+.meta-row div:last-child{border-right:0}
+.meta-row .n{font-family:var(--serif);font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.2;color:var(--ink)}
+.meta-row .n small{font-family:var(--sans);font-size:12px;font-weight:400;color:var(--muted);margin-left:3px}
+.meta-row .l{font-size:11px;letter-spacing:.12em;color:var(--muted);margin-top:4px}
+
+.hero-side{border-top:2px solid var(--ink);padding-top:16px}
+.side-label{font-size:11px;letter-spacing:.2em;color:var(--gold2);font-weight:500;margin-bottom:10px}
+.side-list{list-style:none}
+.side-list li{font-size:13.5px;line-height:1.75;color:var(--body);padding:11px 0;border-bottom:1px solid var(--line-soft);display:grid;grid-template-columns:86px 1fr;gap:12px}
+.side-list li:last-child{border-bottom:0}
+.side-list li span{font-family:var(--serif);font-weight:700;font-size:13px;color:var(--ink);letter-spacing:.03em;white-space:nowrap}
+
+/* ===== 目录 ===== */
+.toc{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,3vw,48px);display:flex;flex-wrap:wrap}
+.toc a{flex:1 1 auto;text-decoration:none;color:var(--ink);font-size:13px;letter-spacing:.06em;padding:13px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-right:1px solid var(--line-soft);transition:background .18s ease}
+.toc a:first-child{border-left:1px solid var(--line)}
+.toc a i{font-style:normal;font-family:var(--serif);font-size:12px;color:var(--gold2);margin-right:9px;font-weight:600}
+.toc a:hover{background:var(--card)}
+
+/* ===== 章节 ===== */
+.sec{padding-top:88px;scroll-margin-top:8px}
+.sec-inner{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,3vw,48px)}
+.sec-head{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:start;margin-bottom:36px}
+.sec-no{font-family:var(--serif);font-size:15px;letter-spacing:.14em;color:var(--gold2);font-weight:600;padding-top:8px}
+.sec-no::after{content:"";display:block;width:34px;height:1px;background:var(--gold);margin-top:12px}
+.sec-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(28px,3.2vw,44px);line-height:1.22;letter-spacing:.01em}
+.sec-head h2 span{display:block;font-family:var(--sans);font-weight:400;font-size:15px;color:var(--muted);letter-spacing:.03em;margin-top:12px;line-height:1.8;max-width:48em}
+
+/* ===== 01 提词台 ===== */
+.toolbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;margin-bottom:30px;background:rgba(242,237,228,.93);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tb-label{font-size:12px;letter-spacing:.18em;color:var(--muted);margin-right:auto}
+.btn{appearance:none;-webkit-appearance:none;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--sans);font-size:13px;line-height:1.2;padding:8px 16px;border-radius:999px;cursor:pointer;transition:all .18s ease;letter-spacing:.04em;white-space:nowrap}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.done{background:var(--gold);border-color:var(--gold);color:#1C1B19}
+.btn.sm{padding:5px 13px;font-size:11.5px;border-color:var(--line);color:var(--body)}
+.btn.sm:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fs-label{font-size:12px;color:var(--muted);min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+
+.prompter-wrap{display:grid;grid-template-columns:340px minmax(0,1fr);gap:44px;align-items:start}
+.rail{position:sticky;top:74px}
+.rc{border:1px solid var(--line-soft);background:var(--card);padding:18px 18px 14px}
+.rc-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;letter-spacing:.1em;color:var(--muted);margin-bottom:10px}
+.rc-head span:first-child{color:var(--ink);font-weight:500;letter-spacing:.16em}
+.rt-bar{display:flex;height:26px;gap:2px}
+.rt-bar span{display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--paper);letter-spacing:.02em;overflow:hidden;min-width:0;font-variant-numeric:tabular-nums}
+.rt-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:.04em}
+.c1{background:#1C1B19}.c2{background:#8A8375}.c3{background:#3A3631}.c4{background:#6B655C}.c5{background:#C8971F;color:#1C1B19}.c6{background:#BE4A34}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:11px;color:var(--body)}
+.legend i{display:inline-block;width:8px;height:8px;margin-right:5px;vertical-align:0}
+.howto{margin-top:22px;font-size:12.5px;line-height:1.85;color:var(--body)}
+.howto .h{font-size:11px;letter-spacing:.2em;color:var(--gold2);font-weight:500;margin-bottom:8px}
+.howto p{padding:5px 0}
+.howto kbd{font-family:var(--sans);font-size:11px;border:1px solid var(--line);border-radius:3px;padding:0 5px;background:var(--card);color:var(--ink)}
+
+.script{--fs:26px}
+.line{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;padding:16px 16px 16px 10px;border-bottom:1px solid var(--line-soft);cursor:pointer;transition:opacity .2s ease,background .2s ease;outline:none}
+.line:hover{background:rgba(28,27,25,.035)}
+.line:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.line .ln{font-family:var(--serif);font-weight:700;font-size:14px;letter-spacing:.05em;color:var(--muted);padding-top:8px;font-variant-numeric:tabular-nums}
+.line .tx{display:block;font-family:var(--sans);font-weight:500;font-size:var(--fs);line-height:1.55;letter-spacing:.01em;color:var(--ink)}
+.line .tx strong{font-weight:700;background:linear-gradient(transparent 68%,rgba(200,151,31,.32) 68%)}
+.line .meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:7px;font-size:12px;color:var(--muted);letter-spacing:.02em}
+.line .tc{font-variant-numeric:tabular-nums}
+.line .cue{color:var(--gold2)}
+.line .cue::before{content:"▸ "}
+.line.done{opacity:.34}
+.line.active{opacity:1;background:rgba(200,151,31,.11);box-shadow:inset 3px 0 0 var(--gold)}
+.line.active .ln{color:var(--gold2)}
+
+/* ===== prompter 模式 ===== */
+.hud{display:none}
+body.prompter .masthead,
+body.prompter .hero,
+body.prompter .toc,
+body.prompter .sec:not(#s01),
+body.prompter #progress,
+body.prompter .sec-head,
+body.prompter .rail{display:none}
+body.prompter{background:var(--paper)}
+body.prompter #s01{padding-top:0}
+body.prompter .sec-inner{max-width:none;padding:0}
+body.prompter .toolbar{position:fixed;left:0;right:0;top:0;z-index:80;margin:0;padding:8px clamp(16px,3vw,40px);background:rgba(242,237,228,.88);opacity:.42;transition:opacity .2s ease;border-top:0}
+body.prompter .toolbar:hover,body.prompter .toolbar:focus-within{opacity:1}
+body.prompter .tb-label{display:none}
+body.prompter .prompter-wrap{display:block}
+body.prompter .script{max-width:1240px;margin:0 auto;padding:86px 24px 140px}
+body.prompter .line{padding:14px 18px;border-bottom-color:rgba(28,27,25,.06)}
+body.prompter .line .tx{font-size:calc(var(--fs) * 1.15)}
+body.prompter .line .meta{display:none}
+body.prompter .line.done{opacity:.30}
+body.prompter .hud{display:flex;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:90;align-items:center;gap:16px;background:rgba(28,27,25,.92);color:var(--paper);padding:10px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.2);max-width:calc(100vw - 24px)}
+.hud button{appearance:none;-webkit-appearance:none;background:transparent;border:1px solid rgba(255,255,255,.26);color:#EDE6D6;font-family:var(--sans);font-size:12px;padding:6px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.hud button:hover{background:var(--gold);border-color:var(--gold);color:#1C1B19}
+.hud-info{display:flex;flex-direction:column;align-items:center;min-width:120px;line-height:1.4}
+#hudPos{font-family:var(--serif);font-weight:700;font-size:15px;color:#F7F2E8;font-variant-numeric:tabular-nums}
+#hudTc{font-size:11px;color:#B9B0A0;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+
+/* ===== 02 六段骨架 ===== */
+.stack{display:flex;height:46px;gap:3px}
+.sg{display:flex;align-items:center;justify-content:center;color:var(--paper);font-size:12px;letter-spacing:.1em;white-space:nowrap;overflow:hidden;min-width:0}
+.sg.b1{background:#1C1B19}.sg.b2{background:#8A8375}.sg.b3{background:#3A3631}.sg.b4{background:#6B655C}.sg.b5{background:#C8971F;color:#1C1B19;font-weight:500}.sg.b6{background:#BE4A34}
+.stack-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:7px;padding-top:8px;border-top:1px solid var(--line-soft);letter-spacing:.04em;margin-bottom:38px}
+.blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 36px}
+.blk{border-top:2px solid var(--ink);padding-top:14px}
+.blk .num{font-family:var(--serif);font-size:12.5px;letter-spacing:.14em;color:var(--gold2);font-weight:600}
+.blk h3{font-family:var(--serif);font-size:21px;font-weight:900;line-height:1.3;margin:3px 0 5px}
+.blk .stat{font-size:12px;color:var(--muted);letter-spacing:.03em;margin-bottom:9px;font-variant-numeric:tabular-nums}
+.blk p{font-size:13.5px;color:var(--body);line-height:1.85}
+
+/* ===== 03 改稿轨迹 ===== */
+.route{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+.chart{background:var(--card);border:1px solid var(--line-soft);padding:26px 28px 20px}
+.ch-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.ch-head .t{font-family:var(--serif);font-weight:700;font-size:17px}
+.ch-head .s{font-size:12px;color:var(--muted)}
+.vrow{display:grid;grid-template-columns:124px 1fr 112px;gap:12px;align-items:center;margin-bottom:11px}
+.vl b{display:block;font-family:var(--serif);font-weight:700;font-size:14px;line-height:1.25}
+.vl small{display:block;font-size:10.5px;color:var(--muted);line-height:1.35;letter-spacing:.02em}
+.vtrack{height:20px;background:rgba(28,27,25,.06)}
+.vfill{height:100%;background:#8A8375}
+.vrow.now .vfill{background:var(--gold)}
+.vrow.now .vl b{color:var(--gold2)}
+.vv{font-family:var(--serif);font-weight:700;font-size:12.5px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ch-note{font-size:11.5px;color:var(--muted);line-height:1.75;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft)}
+.rnotes h3{font-family:var(--serif);font-size:20px;font-weight:900;margin-bottom:6px}
+.rnotes .sub{font-size:12px;color:var(--muted);margin-bottom:10px;letter-spacing:.03em}
+.rnotes ol{list-style:none;counter-reset:rn}
+.rnotes li{counter-increment:rn;position:relative;padding:13px 0 13px 44px;border-bottom:1px dashed var(--line-soft);font-size:13.5px;line-height:1.8;color:var(--body)}
+.rnotes li::before{content:counter(rn,decimal-leading-zero);position:absolute;left:0;top:15px;font-family:var(--serif);font-size:12.5px;font-weight:700;color:var(--gold2);letter-spacing:.06em}
+.rnotes li b{font-weight:500;color:var(--ink)}
+
+/* ===== 04 逐条取舍 ===== */
+.table-wrap{overflow-x:auto}
+table.op{width:100%;min-width:880px;border-collapse:collapse;font-size:13.8px;line-height:1.75}
+table.op th{text-align:left;font-family:var(--serif);font-weight:700;font-size:15px;padding:0 16px 10px 0;border-bottom:2px solid var(--ink);white-space:nowrap}
+table.op td{padding:16px 16px 16px 0;border-bottom:1px solid var(--line-soft);vertical-align:top;color:var(--body)}
+table.op td:first-child{color:var(--ink);font-weight:500;width:26%}
+table.op td:nth-child(2){width:35%}
+table.op td:nth-child(3){width:39%;color:var(--ink)}
+table.op td:last-child{padding-right:0}
+
+/* ===== 05 发布配套 ===== */
+.draft-note{display:inline-block;border:1px solid var(--gold);color:var(--gold2);font-size:11px;padding:2px 10px;border-radius:999px;margin-left:10px;letter-spacing:.06em;vertical-align:2px;white-space:nowrap}
+.copywrap{display:grid;grid-template-columns:1fr 1fr;gap:26px 44px}
+.copy-block{border-top:1px solid var(--line);padding-top:14px}
+.copy-block.wide{grid-column:1 / -1}
+.cb-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.cb-lab{font-size:11px;letter-spacing:.18em;color:var(--gold2);font-weight:500}
+.cb-title{font-family:var(--serif);font-weight:900;font-size:clamp(21px,2vw,29px);line-height:1.42;color:var(--ink)}
+.cb-title small{display:inline-block;font-family:var(--sans);font-weight:400;font-size:11.5px;color:var(--muted);letter-spacing:.06em;margin-left:10px;vertical-align:3px}
+.cb-desc{font-size:15px;line-height:1.95;color:var(--body);max-width:56em}
+.cb-desc p + p{margin-top:10px}
+.cb-tags{font-size:14.5px;line-height:2;color:var(--gold2);letter-spacing:.02em}
+.copy-foot{font-size:11.5px;color:var(--muted);margin-top:16px;line-height:1.8}
+
+/* ===== 06 录前备忘 ===== */
+.memo{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.memo h3{font-family:var(--serif);font-size:20px;font-weight:900;margin-bottom:4px}
+.memo .sub{font-size:12px;color:var(--muted);margin-bottom:8px;letter-spacing:.03em}
+.memo ol{list-style:none;counter-reset:mm}
+.memo ol li{counter-increment:mm;position:relative;padding:11px 0 11px 42px;border-bottom:1px dashed var(--line-soft);font-size:13.5px;line-height:1.8;color:var(--body)}
+.memo ol li::before{content:counter(mm,decimal-leading-zero);position:absolute;left:0;top:13px;font-family:var(--serif);font-size:12.5px;font-weight:700;color:var(--gold2);letter-spacing:.06em}
+.memo ul.plain{list-style:none}
+.memo ul.plain li{position:relative;padding:11px 0 11px 22px;border-bottom:1px dashed var(--line-soft);font-size:13.5px;line-height:1.8;color:var(--body)}
+.memo ul.plain li::before{content:"";position:absolute;left:2px;top:20px;width:6px;height:6px;background:var(--gold);border-radius:50%}
+.memo b{font-weight:500;color:var(--ink)}
+.limit{margin-top:26px;font-size:12px;color:var(--muted);line-height:1.85;border-top:1px solid var(--line);padding-top:14px}
+.limit b{font-weight:500;color:var(--body)}
+.foot{max-width:var(--max);margin:96px auto 0;padding:22px clamp(20px,3vw,48px) 44px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);letter-spacing:.03em}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(12px);background:var(--ink);color:var(--paper);font-size:12.5px;letter-spacing:.05em;padding:9px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:all .2s ease;z-index:120}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== 响应式 ===== */
+@media (max-width:1180px){
+  .prompter-wrap{grid-template-columns:1fr;gap:28px}
+  .rail{position:static}
+  .route{grid-template-columns:1fr;gap:36px}
+  .blocks{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:36px;padding-top:20px}
+  .blocks{grid-template-columns:1fr}
+  .copywrap{grid-template-columns:1fr}
+  .memo{grid-template-columns:1fr;gap:34px}
+  .sec-head{grid-template-columns:1fr;gap:10px}
+  .sec-no{padding-top:0}
+  .sec-no::after{margin-top:7px}
+  .toc a{flex:1 1 46%}
+  .toolbar{gap:8px}
+  .tb-label{flex:1 1 100%;margin:0 0 2px}
+  .line{grid-template-columns:34px 1fr;gap:10px;padding:14px 6px}
+  .vrow{grid-template-columns:96px 1fr 96px;gap:8px}
+  .vv{font-size:11.5px}
+}
+@media (max-width:760px){
+  .table-wrap{overflow-x:visible}
+  table.op{min-width:0;display:block}
+  table.op thead{display:none}
+  table.op tbody, table.op tr, table.op td{display:block}
+  table.op tr{border-bottom:1px solid var(--line);padding:14px 0}
+  table.op td{padding:0 0 9px 0 !important;border-bottom:0;width:auto !important}
+  table.op td:last-child{padding-bottom:0 !important}
+  table.op td::before{content:attr(data-l);display:block;font-size:11px;letter-spacing:.16em;color:var(--gold2);font-weight:500;margin-bottom:3px}
+}
+@media (max-width:560px){
+  body{font-size:15px}
+  .meta-row div{flex:1 1 50%;border-right:0;border-bottom:1px solid var(--line-soft)}
+  .meta-row div:nth-child(2n){border-right:0}
+  .side-list li{grid-template-columns:74px 1fr;gap:8px;font-size:13px}
+  .stack{height:36px}
+  .sg{font-size:0;letter-spacing:0}
+  .rt-bar span{font-size:8px}
+  .line .tx{font-size:max(20px,var(--fs))}
+  body.prompter .line .tx{font-size:calc(var(--fs) * 1.02)}
+  body.prompter .script{padding:78px 12px 140px}
+  body.prompter .line{padding:12px 8px}
+  .hud{gap:8px;padding:8px 10px}
+  .hud button{padding:6px 10px;font-size:11.5px}
+  .hud-info{min-width:92px}
+  #hudPos{font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="masthead">
+  <b><span class="dot"></span>DAKUNSJ · 口播可视化</b>
+  <span>逐字稿 v08 · 2026-12-30</span>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="top">
+  <div class="hero-main">
+    <div class="kicker">口播逐字稿 · v08 定稿</div>
+    <h1>AI 会改模型，<br><em>不会过日子。</em></h1>
+    <p class="deck">21 分钟，AI 把我模型里的直饮机改成了一个零食柜。13 句、277 字，纯念约 51.3 秒——这页既能看结构，也能直接拿去提词。</p>
+    <div class="meta-row">
+      <div><div class="n">13<small>句</small></div><div class="l">一句一行</div></div>
+      <div><div class="n">277<small>字</small></div><div class="l">去标点</div></div>
+      <div><div class="n">51.3<small>秒</small></div><div class="l">纯念推算</div></div>
+      <div><div class="n">≈57<small>秒</small></div><div class="l">含停顿</div></div>
+    </div>
+  </div>
+  <aside class="hero-side">
+    <div class="side-label">录之前，先记这 4 处</div>
+    <ul class="side-list">
+      <li><span>第 1 句</span>「零食柜」后停半秒</li>
+      <li><span>第 4 句</span>「画个框」后停半秒，后半句压低，像转述给 AI</li>
+      <li><span>第 8 句</span>「3.8%」后停半秒，再接「我做了 14 年…」</li>
+      <li><span>11 / 13 句</span>问完停半秒；金句念完就停，不补话</li>
+    </ul>
+  </aside>
+</section>
+
+<nav class="toc" aria-label="页面目录">
+  <a href="#s01"><i>01</i>提词台</a>
+  <a href="#s02"><i>02</i>六段骨架</a>
+  <a href="#s03"><i>03</i>改稿轨迹</a>
+  <a href="#s04"><i>04</i>逐条取舍</a>
+  <a href="#s05"><i>05</i>发布配套</a>
+  <a href="#s06"><i>06</i>录前备忘</a>
+</nav>
+
+<!-- ===== 01 提词台 ===== -->
+<section class="sec" id="s01">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <div class="sec-no">01</div>
+      <h2>提词台
+        <span>点任意一句开始跟读。空格 / ↓ 下一句，↑ 上一句；A− / A+ 调字号；「全屏提词」只留正文与进度。</span>
+      </h2>
+    </div>
+
+    <div class="toolbar" id="toolbar">
+      <span class="tb-label">提词台 · 点一句亮金线</span>
+      <button class="btn" id="fsDown" type="button" aria-label="缩小字号">A−</button>
+      <span class="fs-label" id="fsVal">26px</span>
+      <button class="btn" id="fsUp" type="button" aria-label="放大字号">A+</button>
+      <button class="btn primary" id="prompterBtn" type="button">全屏提词</button>
+      <button class="btn" id="copyAll" type="button">复制全稿</button>
+    </div>
+
+    <div class="prompter-wrap">
+      <aside class="rail">
+        <div class="rc">
+          <div class="rc-head"><span>节奏条</span><span>13 句 · 51.3s</span></div>
+          <div class="rt-bar" aria-hidden="true">
+            <span class="c1" style="flex:4.3">01</span>
+            <span class="c2" style="flex:2.9">02</span>
+            <span class="c2" style="flex:4.5">03</span>
+            <span class="c2" style="flex:5.5">04</span>
+            <span class="c3" style="flex:4.3">05</span>
+            <span class="c3" style="flex:2.8">06</span>
+            <span class="c3" style="flex:4.2">07</span>
+            <span class="c3" style="flex:3.0">08</span>
+            <span class="c4" style="flex:5.2">09</span>
+            <span class="c4" style="flex:5.3">10</span>
+            <span class="c5" style="flex:1.7">11</span>
+            <span class="c5" style="flex:5.6">12</span>
+            <span class="c6" style="flex:2.0">13</span>
+          </div>
+          <div class="rt-scale"><span>0s</span><span>51.3s</span></div>
+          <div class="legend">
+            <span><i class="c1"></i>钩子</span>
+            <span><i class="c2"></i>交代</span>
+            <span><i class="c3"></i>证据</span>
+            <span><i class="c4"></i>立场</span>
+            <span><i class="c5"></i>价值</span>
+            <span><i class="c6"></i>金句</span>
+          </div>
+        </div>
+        <div class="howto">
+          <div class="h">怎么用</div>
+          <p>1 · 点一句，它亮金线；读过的前面变淡。</p>
+          <p>2 · 进入「全屏提词」后，<kbd>空格</kbd> 或 <kbd>↓</kbd> 往下走一句，<kbd>↑</kbd> 回上一句，<kbd>Esc</kbd> 退出。</p>
+          <p>3 · 字号 20–64px 可调，设置存在本机。</p>
+        </div>
+      </aside>
+
+      <div class="script" id="script">
+        <div class="line" data-i="0" tabindex="0" role="button" aria-label="第 1 句">
+          <span class="ln">01</span>
+          <div class="bd">
+            <span class="tx"><strong>21分钟</strong>，AI把我模型里的直饮机，改成了一个<strong>零食柜</strong>。</span>
+            <div class="meta"><span class="tc">0.0–4.3s · 23字</span><span class="cue">「零食柜」后停半秒</span></div>
+          </div>
+        </div>
+        <div class="line" data-i="1" tabindex="0" role="button" aria-label="第 2 句">
+          <span class="ln">02</span>
+          <div class="bd">
+            <span class="tx">昨天我自己用<strong>GPT 6.3</strong>试了一下。</span>
+            <div class="meta"><span class="tc">4.3–7.2s · 16字</span><span class="cue">「我自己」念实一点</span></div>
+          </div>
+        </div>
+        <div class="line" data-i="2" tabindex="0" role="button" aria-label="第 3 句">
+          <span class="ln">03</span>
+          <div class="bd">
+            <span class="tx">业主微信说：直饮机不要了，这儿做个零食柜。就给我<strong>一张图</strong>。</span>
+            <div class="meta"><span class="tc">7.2–11.7s · 24字</span><span class="cue">转述业主的话，平着说</span></div>
+          </div>
+        </div>
+        <div class="line" data-i="3" tabindex="0" role="button" aria-label="第 4 句">
+          <span class="ln">04</span>
+          <div class="bd">
+            <span class="tx">我电脑上开着客餐厅的模型，截个图、画个框：把模型<strong>照着那张图</strong>的样子改。</span>
+            <div class="meta"><span class="tc">11.7–17.2s · 30字</span><span class="cue">「画个框」后停半秒；后半句压低，像转述给 AI</span></div>
+          </div>
+        </div>
+        <div class="line" data-i="4" tabindex="0" role="button" aria-label="第 5 句">
+          <span class="ln">05</span>
+          <div class="bd">
+            <span class="tx">模型一打开，柜门、铰链、<strong>五层拉篮</strong>，连里面的零食都摆满了。</span>
+            <div class="meta"><span class="tc">17.2–21.5s · 23字</span><span class="cue">「模型一打开」后微顿再报东西</span></div>
+          </div>
+        </div>
+        <div class="line" data-i="5" tabindex="0" role="button" aria-label="第 6 句">
+          <span class="ln">06</span>
+          <div class="bd">
+            <span class="tx">有些细节，<strong>比我平时自己建的还完整</strong>。</span>
+            <div class="meta"><span class="tc">21.5–24.3s · 15字</span></div>
+          </div>
+        </div>
+        <div class="line" data-i="6" tabindex="0" role="button" aria-label="第 7 句">
+          <span class="ln">07</span>
+          <div class="bd">
+            <span class="tx">拉篮、五金，每个都能<strong>单独选中、单独改</strong>。不是贴图，是真模型。</span>
+            <div class="meta"><span class="tc">24.3–28.5s · 23字</span><span class="cue">「单独选中、单独改」放慢</span></div>
+          </div>
+        </div>
+        <div class="line" data-i="7" tabindex="0" role="button" aria-label="第 8 句">
+          <span class="ln">08</span>
+          <div class="bd">
+            <span class="tx">整套做下来，只用了周额度的<strong>3.8%</strong>。</span>
+            <div class="meta"><span class="tc">28.5–31.5s · 16字</span><span class="cue">「3.8%」后停半秒，接第 9 句</span></div>
+          </div>
+        </div>
+        <div class="line" data-i="8" tabindex="0" role="button" aria-label="第 9 句">
+          <span class="ln">09</span>
+          <div class="bd">
+            <span class="tx">我做了<strong>14年</strong>室内设计，一直觉得AI建模还早。现在我不这么想了。</span>
+            <div class="meta"><span class="tc">31.5–36.7s · 28字</span><span class="cue">情绪拐点，别喊</span></div>
+          </div>
+        </div>
+        <div class="line" data-i="9" tabindex="0" role="button" aria-label="第 10 句">
+          <span class="ln">10</span>
+          <div class="bd">
+            <span class="tx">AI还没替代设计师，但建模、细节整理、重复的活儿，它<strong>已经开始接手</strong>了。</span>
+            <div class="meta"><span class="tc">36.7–42.0s · 29字</span></div>
+          </div>
+        </div>
+        <div class="line" data-i="10" tabindex="0" role="button" aria-label="第 11 句">
+          <span class="ln">11</span>
+          <div class="bd">
+            <span class="tx">那设计师还剩下什么？</span>
+            <div class="meta"><span class="tc">42.0–43.7s · 9字</span><span class="cue">问完停半秒</span></div>
+          </div>
+        </div>
+        <div class="line" data-i="11" tabindex="0" role="button" aria-label="第 12 句">
+          <span class="ln">12</span>
+          <div class="bd">
+            <span class="tx">我觉得，更重要的是<strong>理解需求、判断空间、知道真实生活怎么用，最后做取舍</strong>。</span>
+            <div class="meta"><span class="tc">43.7–49.3s · 30字</span><span class="cue">「最后做取舍」后停半秒，接金句</span></div>
+          </div>
+        </div>
+        <div class="line" data-i="12" tabindex="0" role="button" aria-label="第 13 句">
+          <span class="ln">13</span>
+          <div class="bd">
+            <span class="tx">AI会改模型，<strong>不会过日子</strong>。</span>
+            <div class="meta"><span class="tc">49.3–51.3s · 11字</span><span class="cue">念完就停，不补话</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02 六段骨架 ===== -->
+<section class="sec" id="s02">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <div class="sec-no">02</div>
+      <h2>六段骨架
+        <span>证据段最重，占 27.9%；金句只占 2 秒收尾。时长按 5.4 字/秒推算，未试念。</span>
+      </h2>
+    </div>
+
+    <div class="stack" aria-hidden="true">
+      <span class="sg b1" style="flex:4.3">钩子</span>
+      <span class="sg b2" style="flex:12.9">交代</span>
+      <span class="sg b3" style="flex:14.3">证据</span>
+      <span class="sg b4" style="flex:10.5">立场</span>
+      <span class="sg b5" style="flex:7.3">价值</span>
+      <span class="sg b6" style="flex:2.0">金句</span>
+    </div>
+    <div class="stack-scale"><span>0s</span><span>10s</span><span>20s</span><span>30s</span><span>40s</span><span>51.3s</span></div>
+
+    <div class="blocks">
+      <article class="blk" style="border-top-color:#1C1B19">
+        <div class="num">01 · 句 1</div>
+        <h3>钩子 · 4.3 秒</h3>
+        <div class="stat">23 字 · 占 8.4%</div>
+        <p>数字打头：21 分钟，一个柜子。第 3 秒前把「AI 改了我的模型」说完，不铺垫。</p>
+      </article>
+      <article class="blk" style="border-top-color:#8A8375">
+        <div class="num">02 · 句 2–4</div>
+        <h3>交代 · 12.9 秒</h3>
+        <div class="stat">70 字 · 占 25.1%</div>
+        <p>谁做的（昨天我自己试的）→ 业主要什么（直饮机换零食柜，就给一张图）→ 怎么下指令（截图、画框、照着那张图改）。</p>
+      </article>
+      <article class="blk" style="border-top-color:#3A3631">
+        <div class="num">03 · 句 5–8</div>
+        <h3>证据 · 14.3 秒</h3>
+        <div class="stat">77 字 · 占 27.9%</div>
+        <p>整条最重的部分：柜门、铰链、五层拉篮、里面的零食；细节比自己建的完整；每个五金都能单独改；只花周额度 3.8%。</p>
+      </article>
+      <article class="blk" style="border-top-color:#6B655C">
+        <div class="num">04 · 句 9–10</div>
+        <h3>立场 · 10.5 秒</h3>
+        <div class="stat">57 字 · 占 20.5%</div>
+        <p>14 年的老判断被推翻，但只说一句「现在我不这么想了」，不喊，也不制造焦虑。</p>
+      </article>
+      <article class="blk" style="border-top-color:#C8971F">
+        <div class="num">05 · 句 11–12</div>
+        <h3>价值 · 7.3 秒</h3>
+        <div class="stat">39 字 · 占 14.2%</div>
+        <p>一个设问，一条「更重要的是」：理解需求、判断空间、知道真实生活怎么用，最后做取舍。</p>
+      </article>
+      <article class="blk" style="border-top-color:#BE4A34">
+        <div class="num">06 · 句 13</div>
+        <h3>金句 · 2.0 秒</h3>
+        <div class="stat">11 字 · 占 3.9%</div>
+        <p>「AI 会改模型，不会过日子。」短、有对比，能复述；不是互动引导，念完就停。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 改稿轨迹 ===== -->
+<section class="sec" id="s03">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <div class="sec-no">03</div>
+      <h2>改稿轨迹
+        <span>八版下来，字数从 257 到 227，再到 277，又回到 277——数没变，内容换了一遍。</span>
+      </h2>
+    </div>
+
+    <div class="route">
+      <div class="chart">
+        <div class="ch-head">
+          <div class="t">八版字数（去标点）与推算纯念时长</div>
+          <div class="s">5.4 字/秒 · 未试念 ±10%</div>
+        </div>
+
+        <div class="vrow">
+          <div class="vl"><b>v01</b><small>初改 · 加关注钩</small></div>
+          <div class="vtrack"><div class="vfill" style="width:91.8%"></div></div>
+          <div class="vv">257 字 · 47.6s</div>
+        </div>
+        <div class="vrow">
+          <div class="vl"><b>v02</b><small>删关注钩</small></div>
+          <div class="vtrack"><div class="vfill" style="width:81.1%"></div></div>
+          <div class="vv">227 字 · 42.0s</div>
+        </div>
+        <div class="vrow">
+          <div class="vl"><b>v03</b><small>看素材 · 建→改</small></div>
+          <div class="vtrack"><div class="vfill" style="width:98.9%"></div></div>
+          <div class="vv">277 字 · 51.3s</div>
+        </div>
+        <div class="vrow">
+          <div class="vl"><b>v04</b><small>五条意见取舍</small></div>
+          <div class="vtrack"><div class="vfill" style="width:95.0%"></div></div>
+          <div class="vv">266 字 · 49.3s</div>
+        </div>
+        <div class="vrow">
+          <div class="vl"><b>v05</b><small>去「愣」· 金句换词</small></div>
+          <div class="vtrack"><div class="vfill" style="width:93.6%"></div></div>
+          <div class="vv">262 字 · 48.5s</div>
+        </div>
+        <div class="vrow">
+          <div class="vl"><b>v06</b><small>第 2 句口语化</small></div>
+          <div class="vtrack"><div class="vfill" style="width:95.7%"></div></div>
+          <div class="vv">268 字 · 49.6s</div>
+        </div>
+        <div class="vrow">
+          <div class="vl"><b>v07</b><small>第 4 句 · 照着图片改</small></div>
+          <div class="vtrack"><div class="vfill" style="width:98.6%"></div></div>
+          <div class="vv">276 字 · 51.1s</div>
+        </div>
+        <div class="vrow now">
+          <div class="vl"><b>v08</b><small>定稿 · 照着那张图改</small></div>
+          <div class="vtrack"><div class="vfill" style="width:98.9%"></div></div>
+          <div class="vv">277 字 · 51.3s</div>
+        </div>
+
+        <div class="ch-note">口径：字数按去标点统计；时长按 5.4 字/秒（账号历史实测）推算，含停顿约 ×1.12。v01–v02 写于「建完一个柜子」的旧口径，v03 看完昨晚素材后改为「改模型」。</div>
+      </div>
+
+      <div class="rnotes">
+        <h3>关键转弯</h3>
+        <div class="sub">六次真正改动内容的地方</div>
+        <ol>
+          <li><b>v01 → v02</b>　你一句「没必要搞这个再拍出来两期」，把 30 字的关注钩整段删了（257→227）。</li>
+          <li><b>v02 → v03</b>　看完昨晚素材：不是「建完一个柜子」，是「改模型」，加回业主微信、截图、五层拉篮、3.8%（227→277）。</li>
+          <li><b>v03 → v04</b>　你的五条意见，逐条判断：该听的照改，不推荐的也说清为什么（277→266）。</li>
+          <li><b>v04 → v05</b>　删「我愣住了」；金句里的「柜子」按你的身份换成「模型」（266→262）。</li>
+          <li><b>v05 → v06</b>　第 2 句改成「昨天我自己用GPT 6.3试了一下。」；金句定稿（262→268）。</li>
+          <li><b>v06 → v08</b>　第 4 句改两回：「把模型照着那张图的样子改」定稿（268→277）。</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 逐条取舍 ===== -->
+<section class="sec" id="s04">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <div class="sec-no">04</div>
+      <h2>逐条取舍
+        <span>你提的六处改动，哪些听你的、哪些当时劝了一句，以及最后落在哪一句。</span>
+      </h2>
+    </div>
+
+    <div class="table-wrap">
+      <table class="op">
+        <thead>
+          <tr><th>你的意见</th><th>我的判断</th><th>最后落点</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-l="你的意见">第 2 句删「不是看别人做的」，直接说「昨天第一次拿6.3做的」</td>
+            <td data-l="我的判断">当时建议留前半句：网上大半是看别人做的，这半句先挡「抄的」；「6.3」前得带「GPT」，不然观众不知道是啥</td>
+            <td data-l="最后落点">你拍板删；改成你口语的「昨天我自己用GPT 6.3试了一下。」——「我自己」把意思留下，不像辩解（16 字）</td>
+          </tr>
+          <tr>
+            <td data-l="你的意见">「我有点愣」→「我惊呆了」</td>
+            <td data-l="我的判断">不建议「惊呆了」：网感太重，跟 14 年设计师的稳不搭；折中「我愣住了」</td>
+            <td data-l="最后落点">后来「愣」你也不想要 → 整段删掉，第 5 句直接报东西：「模型一打开，柜门、铰链、五层拉篮……」（23 字）</td>
+          </tr>
+          <tr>
+            <td data-l="你的意见">第 6 句删「有些细节，甚至」，就是「它比我平时自己建的还完整」</td>
+            <td data-l="我的判断">「甚至」可删；「有些细节」建议留——把话收住，不是全盘说 AI 比老手强，防杠</td>
+            <td data-l="最后落点">「有些细节，比我平时自己建的还完整。」（15 字）</td>
+          </tr>
+          <tr>
+            <td data-l="你的意见">第 12 句开头加「我觉得更重要的是」</td>
+            <td data-l="我的判断">同意：你原稿的原话，立场更硬；小提醒是与问句「还剩下什么」略错位</td>
+            <td data-l="最后落点">照加：「我觉得，更重要的是理解需求、判断空间、知道真实生活怎么用，最后做取舍。」（30 字）</td>
+          </tr>
+          <tr>
+            <td data-l="你的意见">第 13 句去掉；不要引导评论；问有没有更好的金句</td>
+            <td data-l="我的判断">同意删：第 10 句立场＋第 12 句价值托得住；金句是观点落点，不是互动引导</td>
+            <td data-l="最后落点">补金句「AI 会改模型，不会过日子。」（11 字）；「柜子」按你要求换成「模型」</td>
+          </tr>
+          <tr>
+            <td data-l="你的意见">第 4 句：「改这儿」→「把模型照着图片的样子改」；再改「那张图」</td>
+            <td data-l="我的判断">比「改这儿」清楚，跟第 3 句「就给我一张图」接上</td>
+            <td data-l="最后落点">「我电脑上开着客餐厅的模型，截个图、画个框：把模型照着那张图的样子改。」（30 字）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05 发布配套 ===== -->
+<section class="sec" id="s05">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <div class="sec-no">05</div>
+      <h2>发布配套<span class="draft-note">草案 · 未定稿</span>
+        <span>标题、介绍文案、话题标签按 v08 口径新写的，你还没定过；改完再点复制。</span>
+      </h2>
+    </div>
+
+    <div class="copywrap">
+      <div class="copy-block">
+        <div class="cb-head"><span class="cb-lab">抖音标题 · 主推</span><button class="btn sm" type="button" data-copy="cb-dy">复制</button></div>
+        <div class="cb-title"><span id="cb-dy">21分钟，AI把我模型里的柜子改了</span><small>16 字</small></div>
+      </div>
+      <div class="copy-block">
+        <div class="cb-head"><span class="cb-lab">小红书标题 · 主推</span><button class="btn sm" type="button" data-copy="cb-xhs">复制</button></div>
+        <div class="cb-title"><span id="cb-xhs">21分钟，AI照着图改了我模型里的柜子</span><small>18 字</small></div>
+      </div>
+      <div class="copy-block wide">
+        <div class="cb-head"><span class="cb-lab">介绍文案 · 两平台通用</span><button class="btn sm" type="button" data-copy="cb-desc">复制</button></div>
+        <div class="cb-desc" id="cb-desc">
+          <p>昨天我自己用GPT 6.3试了一下。业主微信说，直饮机不要了，这儿做个零食柜。我开着客餐厅的模型，截个图、画个框，照着那张参考图改——21 分钟，柜门、铰链、五层拉篮全做出来了，每个五金还都能单独选中。整套只用了周额度的 3.8%。</p>
+          <p>我做了14年室内设计，现在更确定：AI 会改模型，不会过日子。</p>
+        </div>
+      </div>
+      <div class="copy-block wide">
+        <div class="cb-head"><span class="cb-lab">话题标签</span><button class="btn sm" type="button" data-copy="cb-tags">复制</button></div>
+        <div class="cb-tags" id="cb-tags">#AI建模 #AI工具 #室内设计 #设计师日常 #装修</div>
+      </div>
+    </div>
+    <div class="copy-foot">标题字数按去标点计；抖音 16 字、小红书 18 字，都在 20 字以内。文案与标签为草案，未从平台数据验证过。</div>
+  </div>
+</section>
+
+<!-- ===== 06 录前备忘 ===== -->
+<section class="sec" id="s06">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <div class="sec-no">06</div>
+      <h2>录前备忘
+        <span>停连照这条念；还有 4 件事没定，不挡开拍，但成片前得选一个。</span>
+      </h2>
+    </div>
+
+    <div class="memo">
+      <div>
+        <h3>停连 · 7 条</h3>
+        <div class="sub">正文里已标在每句下面，提词模式里隐藏</div>
+        <ol>
+          <li><b>第 1 句</b>　「零食柜」后停半秒。</li>
+          <li><b>第 4 句</b>　「画个框」后停半秒；「把模型照着那张图的样子改」压低一点，像转述给 AI 的话。</li>
+          <li><b>第 5 句</b>　「模型一打开」后微顿，再报东西。</li>
+          <li><b>第 8 句</b>　念完「3.8%」停半秒，再接「我做了 14 年室内设计」。</li>
+          <li><b>第 11 句</b>　问完停半秒，再答。</li>
+          <li><b>第 12 句</b>　「最后做取舍」后停半秒，再接第 13 句。</li>
+          <li><b>第 13 句</b>　金句，念完就停，不补话。</li>
+        </ol>
+      </div>
+      <div>
+        <h3>待确认 · 4 条</h3>
+        <div class="sub">不影响开拍</div>
+        <ul class="plain">
+          <li><b>数字口径</b>：「21 分钟」「周额度 3.8%」是不是这次任务的实际数——素材里看不出，按原稿保留。</li>
+          <li><b>素材出镜</b>：业主微信、抖音参考图成片里出不出？出的话要裁掉侧栏、头像、抖音号和人像。</li>
+          <li><b>重拍方案</b>：走电脑录屏，还是先用昨晚现有素材剪一版？</li>
+          <li><b>封面主标</b>：v01 的「AI 建完了我的柜子」是旧口径，成片是「改」，出封面要改。</li>
+        </ul>
+        <div class="limit">
+          <b>已知局限</b>　时长按 5.4 字/秒推算，未试念，±10%（含停顿约 57 秒）；这是一条观点条，51.3 秒，超出账号 25–35 秒的构件条模板（v01 已说明，未反对）；素材细节基于抽帧＋ASR，「21 分钟 / 3.8%」未从素材独立核实；金句、标题、文案与标签是结构推断，未做数据验证。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>阿倪 · NeeBot ｜ 祝造空间 · 短视频内容创作 ｜ 2026-12-30 ｜ 源：v08 定稿</span>
+  <span>字数按去标点统计；时长按 5.4 字/秒推算，未试念，±10%</span>
+</footer>
+
+<div class="hud" id="hud" aria-hidden="true">
+  <button type="button" id="hudPrev">↑ 上一句</button>
+  <div class="hud-info"><span id="hudPos">01 / 13</span><span id="hudTc">0.0–4.3s</span></div>
+  <button type="button" id="hudNext">下一句 ↓</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var body = document.body;
+  var script = document.getElementById('script');
+  var lines = Array.prototype.slice.call(document.querySelectorAll('.line'));
+  var progress = document.getElementById('progress');
+  var fsKey = 'gpt63_v08_fs';
+  var fs = 26;
+  var cur = -1;
+  var toastTimer = null;
+
+  /* 滚动进度 */
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? (window.scrollY / h) : 0;
+    progress.style.width = (Math.max(0, Math.min(1, p)) * 100) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* 字号 */
+  var saved = null;
+  try { saved = parseInt(localStorage.getItem(fsKey), 10); } catch (e) {}
+  if (saved && saved >= 20 && saved <= 64) {
+    fs = saved;
+  } else if (window.innerWidth < 700) {
+    fs = 20;
+  }
+  function applyFs(){
+    script.style.setProperty('--fs', fs + 'px');
+    document.getElementById('fsVal').textContent = fs + 'px';
+    try { localStorage.setItem(fsKey, String(fs)); } catch (e) {}
+  }
+  function stepFs(d){
+    fs = Math.max(20, Math.min(64, fs + d));
+    applyFs();
+  }
+  document.getElementById('fsDown').addEventListener('click', function(){ stepFs(-2); });
+  document.getElementById('fsUp').addEventListener('click', function(){ stepFs(2); });
+  applyFs();
+
+  /* 逐句状态 */
+  function pad(n){ return n < 10 ? '0' + n : String(n); }
+  function paint(scroll){
+    for (var i = 0; i < lines.length; i++) {
+      lines[i].classList.toggle('active', i === cur);
+      lines[i].classList.toggle('done', cur >= 0 && i < cur);
+    }
+    var hp = document.getElementById('hudPos');
+    var ht = document.getElementById('hudTc');
+    if (cur >= 0) {
+      hp.textContent = pad(cur + 1) + ' / ' + lines.length;
+      var tcEl = lines[cur].querySelector('.tc');
+      ht.textContent = tcEl ? tcEl.textContent.split(' · ')[0] : '';
+    } else {
+      hp.textContent = '— / ' + lines.length;
+      ht.textContent = '点一句或按 ↓ 开始';
+    }
+    if (scroll && cur >= 0) {
+      try { lines[cur].scrollIntoView({ block: 'center', behavior: body.classList.contains('prompter') ? 'auto' : 'smooth' }); } catch (e) { lines[cur].scrollIntoView(); }
+    }
+  }
+  function setCur(i, scroll){
+    cur = Math.max(0, Math.min(lines.length - 1, i));
+    paint(scroll);
+  }
+  function next(){
+    if (cur < 0) { setCur(0, true); return; }
+    if (cur < lines.length - 1) setCur(cur + 1, true);
+  }
+  function prev(){
+    if (cur > 0) setCur(cur - 1, true);
+  }
+  lines.forEach(function(el, i){
+    el.addEventListener('click', function(){ setCur(i, false); });
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setCur(i, false); }
+    });
+  });
+
+  /* 复制 */
+  function toast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1600);
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, btn, label){
+    function ok(){
+      toast('已复制' + (label ? '：' + label : ''));
+      if (btn) {
+        if (!btn.dataset.orig) btn.dataset.orig = btn.textContent;
+        btn.classList.add('done');
+        if (btn.classList.contains('sm')) btn.textContent = '已复制 ✓';
+        setTimeout(function(){
+          btn.classList.remove('done');
+          if (btn.classList.contains('sm') && btn.dataset.orig) btn.textContent = btn.dataset.orig;
+        }, 1500);
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function(){
+        if (fallbackCopy(text)) ok(); else toast('复制失败，请手动选中');
+      });
+    } else {
+      if (fallbackCopy(text)) ok(); else toast('复制失败，请手动选中');
+    }
+  }
+  document.getElementById('copyAll').addEventListener('click', function(){
+    var text = lines.map(function(l){ return l.querySelector('.tx').textContent.trim(); }).join('\n');
+    copyText(text, this, '全稿 13 句');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      if (el) copyText(el.textContent.trim(), btn, '');
+    });
+  });
+
+  /* 全屏提词 */
+  var prompterBtn = document.getElementById('prompterBtn');
+  function enterPrompter(){
+    body.classList.add('prompter');
+    prompterBtn.textContent = '退出提词';
+    if (cur < 0) cur = 0;
+    window.scrollTo(0, 0);
+    paint(false);
+    try {
+      if (document.documentElement.requestFullscreen) {
+        var p = document.documentElement.requestFullscreen();
+        if (p && p.catch) p.catch(function(){});
+      }
+    } catch (e) {}
+    setTimeout(function(){ paint(true); }, 60);
+  }
+  function exitPrompter(){
+    body.classList.remove('prompter');
+    prompterBtn.textContent = '全屏提词';
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+    } catch (e) {}
+    paint(false);
+  }
+  prompterBtn.addEventListener('click', function(){
+    if (body.classList.contains('prompter')) exitPrompter(); else enterPrompter();
+    try { prompterBtn.blur(); } catch (e) {}
+  });
+  document.addEventListener('fullscreenchange', function(){
+    if (!document.fullscreenElement && body.classList.contains('prompter')) {
+      body.classList.remove('prompter');
+      prompterBtn.textContent = '全屏提词';
+      paint(false);
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') {
+      if (body.classList.contains('prompter')) { exitPrompter(); }
+      return;
+    }
+    if (!body.classList.contains('prompter')) return;
+    if (e.key === ' ' || e.key === 'Spacebar' || e.key === 'ArrowDown' || e.key === 'PageDown') {
+      e.preventDefault(); next();
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+      e.preventDefault(); prev();
+    }
+  });
+  document.getElementById('hudPrev').addEventListener('click', function(){ prev(); });
+  document.getElementById('hudNext').addEventListener('click', function(){ next(); });
+
+  paint(false);
+})();
+</script>
+</body>
+</html>
