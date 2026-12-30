@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>75 → 70｜减脂与保肌训练计划</title>
+<style>
+:root{
+  --paper:#F5F1E8;--ink:#1F3B32;--muted:#536960;--line:#CDD4CA;
+  --green:#1F3B32;--green2:#DCE5DD;--orange:#B4532A;--orange2:#F2E3D8;
+  --blue:#405C52;--blue2:#E6EAE5;--white:#FFFCF5;--serif:Georgia,"Songti SC","STSong",serif;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.65}
+a{color:inherit}
+.page{max-width:1120px;margin:auto;padding:34px 34px 70px}
+.topline{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);padding:0 0 13px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero{padding:62px 0 44px;display:grid;grid-template-columns:1.25fr .75fr;gap:35px;align-items:end}
+.kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--green);font-weight:700}
+h1{font-family:var(--serif);font-size:clamp(58px,9vw,112px);line-height:.92;letter-spacing:-.065em;margin:17px 0 20px;font-weight:600}
+h1 span{color:var(--green);font-style:italic}
+.hero p{font-size:16px;color:#536960;max-width:580px;margin:0}
+.hero-note{border-left:2px solid var(--orange);padding:14px 0 14px 20px;color:#536960;font-family:var(--serif);font-size:20px;line-height:1.45}
+.hero-note strong{display:block;color:var(--ink);font:700 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:5px 0 66px}
+.metric{padding:20px 18px 22px;border-right:1px solid var(--line)}
+.metric:last-child{border:0}
+.metric .num{font-family:var(--serif);font-size:38px;line-height:1.1;letter-spacing:-.04em}
+.metric .label{font-size:11px;letter-spacing:.13em;color:var(--muted);margin-top:8px;text-transform:uppercase}
+.metric .sub{font-size:12px;color:var(--muted);margin-top:4px}
+.section{margin:0 0 66px}
+.section-head{display:grid;grid-template-columns:90px 1fr;gap:18px;align-items:start;margin-bottom:24px}
+.index{font-family:var(--serif);font-size:42px;color:var(--orange);line-height:1}
+h2{font-family:var(--serif);font-size:clamp(30px,4vw,43px);line-height:1.1;letter-spacing:-.035em;margin:0 0 8px}
+.deck{color:var(--muted);font-size:14px;margin:0;max-width:720px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:var(--white);border:1px solid var(--line);padding:23px 24px;border-radius:3px}
+.panel.dark{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.panel.green{background:var(--green2);border-color:#BBCCC1}
+.panel.orange{background:var(--orange2);border-color:#E5C7B6}
+.panel.blue{background:var(--blue2);border-color:#CDD4CA}
+.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--green);margin-bottom:9px}
+.dark .eyebrow{color:#BBCCC1}
+.panel h3{font-family:var(--serif);font-size:24px;line-height:1.2;margin:0 0 14px}
+.bigline{font-family:var(--serif);font-size:30px;line-height:1.2;margin:4px 0 10px}
+.small{font-size:12px;color:var(--muted)}
+.dark .small{color:#CDD4CA}
+.callout{padding:20px 24px;border-left:3px solid var(--orange);background:#EBE7DC;font-family:var(--serif);font-size:20px;line-height:1.45;margin-top:18px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:.13em;text-transform:uppercase;padding:10px 8px;border-bottom:1px solid var(--line);font-weight:700}
+td{padding:11px 8px;border-bottom:1px solid #EBE7DC;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:last-child,th:last-child{text-align:right;white-space:nowrap}
+.pill{display:inline-block;padding:4px 9px;border-radius:99px;font-size:10px;letter-spacing:.08em;font-weight:700;background:var(--green2);color:var(--green)}
+.pill.orange{background:var(--orange2);color:#B4532A}
+.pill.blue{background:var(--blue2);color:var(--blue)}
+.schedule{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.day{padding:15px 12px;background:var(--white);border:1px solid var(--line);min-height:105px}
+.day b{display:block;font-family:var(--serif);font-size:22px;margin-bottom:6px}
+.day span{font-size:12px;color:var(--muted)}
+.day.upper{border-top:3px solid var(--blue)}
+.day.lower{border-top:3px solid var(--orange)}
+.day.rest{border-top:3px solid #8C9A93}
+.workout-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.workout{background:var(--white);border:1px solid var(--line);padding:20px 21px}
+.workout-head{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-bottom:10px}
+.workout h3{font-family:var(--serif);font-size:25px;margin:0}
+.workout .focus{font-size:11px;color:var(--muted);margin-top:3px}
+.workout table td{padding:8px 6px}
+.workout table td:last-child{font-variant-numeric:tabular-nums}
+.tip{font-size:12px;color:#536960;background:#E6EAE5;padding:12px 14px;margin-top:12px}
+.bars{display:grid;gap:17px;margin-top:15px}
+.barline{display:grid;grid-template-columns:100px 1fr 100px;gap:12px;align-items:center;font-size:12px}
+.track{height:10px;background:#CDD4CA;border-radius:20px;overflow:hidden}
+.fill{height:100%;background:var(--green);border-radius:20px}
+.barline strong{text-align:right;font-variant-numeric:tabular-nums}
+.food-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.meal{background:var(--white);border:1px solid var(--line);padding:17px}
+.meal .time{font-size:10px;letter-spacing:.15em;color:var(--green);font-weight:700;text-transform:uppercase}
+.meal h3{font-family:var(--serif);font-size:21px;margin:6px 0}
+.meal p{font-size:12px;color:#536960;margin:0}
+.meal .kcal{font-size:11px;color:var(--muted);margin-top:12px}
+.progress{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.phase{padding:17px;background:var(--white);border-top:3px solid var(--green)}
+.phase .weeks{font-size:10px;letter-spacing:.13em;color:var(--muted);text-transform:uppercase}
+.phase h3{font-family:var(--serif);font-size:20px;margin:7px 0}
+.phase p{font-size:12px;color:#536960;margin:0}
+.chart-wrap{background:var(--white);border:1px solid var(--line);padding:20px}
+.chart-title{display:flex;justify-content:space-between;gap:15px;align-items:baseline;margin-bottom:8px}
+.chart-title strong{font-family:var(--serif);font-size:23px}
+.chart-title span{font-size:11px;color:var(--muted)}
+svg{width:100%;height:auto;display:block}
+.checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--white);border:1px solid var(--line);padding:13px;font-size:13px}
+.check input{accent-color:var(--green);width:16px;height:16px;margin-top:2px}
+.check:has(input:checked){background:var(--green2);text-decoration:line-through;color:#536960}
+.footer{border-top:1px solid var(--ink);padding-top:18px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px}
+.note{font-size:12px;color:var(--muted);line-height:1.7}
+@media(max-width:760px){
+ .page{padding:22px 17px 45px}.hero{grid-template-columns:1fr;padding:42px 0 30px;gap:22px}
+ .hero-note{max-width:430px}.metrics{grid-template-columns:1fr 1fr;margin-bottom:48px}
+ .metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .section-head{grid-template-columns:54px 1fr;gap:10px}.index{font-size:32px}
+ .two-col,.workout-grid{grid-template-columns:1fr}.schedule{grid-template-columns:repeat(3,1fr)}
+ .food-grid{grid-template-columns:1fr 1fr}.progress{grid-template-columns:1fr 1fr}
+ .barline{grid-template-columns:82px 1fr 90px;gap:8px}.checklist{grid-template-columns:1fr}
+ .footer{flex-direction:column}
+}
+@media print{
+ body{background:white}.page{max-width:none;padding:12mm}.panel,.workout,.meal,.day,.phase,.chart-wrap{break-inside:avoid}
+ .section{break-inside:avoid-page}.check input{print-color-adjust:exact}
+}
+ 
+:root{--serif:Georgia,"Songti SC","STSong","Noto Serif CJK SC",serif;--muted:#536960}
+.hero{padding-block:66px}h1{font-size:clamp(76px,13vw,158px)}.hero p strong{display:block;font:600 32px var(--serif);letter-spacing:.12em;margin:30px 0 8px}
+nav{display:flex;justify-content:space-between;position:sticky;top:0;z-index:5;background:#1F3B32;color:#FFFCF5;padding:15px;font-size:clamp(12px,2vw,15px)}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.workout-grid{display:block}.workout{scroll-margin-top:62px;background:none;border:0;border-top:2px solid;padding:20px 0 0;margin-bottom:55px;--accent:#1F3B32;--wash:#DCE5DD}
+.workout:nth-child(even){--accent:#B4532A;--wash:#F2E3D8}.workout-head{align-items:center;margin-bottom:24px}.workout h3{font-size:36px;margin:8px 0}.workout .eyebrow{font:italic 68px Georgia;color:var(--accent)}.focus,.tip,.small,.note,.meal p,.phase p{font-size:14px!important}
+.plates{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 16px}
+button{background:none;border:none;text-align:left;padding:0;color:inherit;cursor:zoom-in;font:inherit}button svg{background:var(--wash);padding:5%;margin-bottom:12px}button:hover svg{filter:brightness(.96)}button small{display:block;letter-spacing:.14em;font:12px Georgia;color:var(--accent)}button b{display:block;font-size:20px}button em{font:24px Georgia;color:var(--accent)}
+dialog{width:min(92vw,540px);background:var(--paper);border:none;padding:20px;text-align:center;font-size:19px}dialog::backdrop{background:#1F3B32CC}dialog small{display:none}dialog em{margin-left:15px}dialog button{display:block;cursor:pointer;margin:16px auto 0;font-size:15px}
+@media(max-width:680px){.plates{grid-template-columns:1fr 1fr;gap:20px 12px}button b{font-size:16px}button em{font-size:20px}.hero{padding:35px 0}.metric{padding:14px 8px}.metric .num{font-size:32px}.panel{padding:16px}.barline{grid-template-columns:70px 1fr 92px}nav{padding:13px 8px}.day{padding:10px 6px}.day span{font-size:11px}}
+@media print{nav,dialog{display:none}.workout{break-before:page}.plates{grid-template-columns:repeat(3,1fr)}button svg{height:43mm;padding:0}.section{break-inside:auto}*{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="topline"><span>坤哥　 /　 TRAINING JOURNAL</span><span>TRAINING & NUTRITION · 01</span></div>
+
+  <header class="hero">
+    <div>
+      <div class="kicker">私人训练手册　 /　 VOL. 01</div>
+      <h1>75 <span>→</span> 70</h1>
+      <p><strong>减脂与保肌</strong>　以四天上下肢力量训练为骨架，逐步提高日常活动量，用温和热量缺口降低体脂，同时尽量维持现有肌肉与力量。</p>
+    </div>
+    <div class="hero-note"><strong>THE PRINCIPLE</strong>每两周，看三个变化。<br>平均体重、腰围、训练表现。</div>
+  </header>
+
+  <nav><span>训练索引</span><a href="#A">A 上肢</a><a href="#B">B 下肢</a><a href="#C">C 上肢</a><a href="#D">D 下肢</a></nav><section class="metrics" aria-label="个人数据">
+    <div class="metric"><div class="num">75<span style="font-size:18px">kg</span></div><div class="label">CURRENT WEIGHT</div><div class="sub">当前体重</div></div>
+    <div class="metric"><div class="num">70<span style="font-size:18px">kg</span></div><div class="label">TARGET WEIGHT</div><div class="sub">阶段目标</div></div>
+    <div class="metric"><div class="num">172<span style="font-size:18px">cm</span></div><div class="label">HEIGHT</div><div class="sub">身高 · 男 · 30–39岁</div></div>
+    <div class="metric"><div class="num">80–85</div><div class="label">WAIST / CM</div><div class="sub">当前腰围估计</div></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div class="index">01</div><div><h2>目标与执行基准</h2><p class="deck">先以12–20周作为观察周期。体脂率22%–25%为用户估算值，家用体脂秤可能有误差；实际进展以腰围、周平均体重和力量表现共同判断。</p></div></div>
+    <div class="two-col">
+      <div class="panel green">
+        <div class="eyebrow">Primary objective</div>
+        <div class="bigline">减重约 5kg<br>尽可能保住肌肉</div>
+        <p class="small">建议平均每周下降约0.2–0.4kg。无需追求每周线性下降，也不必为了体重数字牺牲训练质量。</p>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">Starting targets</div>
+        <h3>每日营养与活动目标</h3>
+        <table>
+          <tr><td>热量</td><td><b>1950–2000 kcal</b></td></tr>
+          <tr><td>蛋白质</td><td><b>约150g</b></td></tr>
+          <tr><td>脂肪</td><td><b>60–65g</b></td></tr>
+          <tr><td>碳水</td><td><b>190–210g</b></td></tr>
+          <tr><td>步数</td><td><b>逐步到7000–8000步</b></td></tr>
+          <tr><td>力量训练</td><td><b>平均每周4次</b></td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="callout">训练时间不固定，就不要把计划绑在星期几。采用 A → B → 恢复 → C → D → 恢复 的滚动顺序，完成一次再进入下一次。</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div class="index">02</div><div><h2>训练节奏</h2><p class="deck">目标是平均每周完成四次力量训练。若某周只有三天有空，不补课、不挤压训练，下一次直接接着上次未完成的内容。</p></div></div>
+    <div class="schedule">
+      <div class="day upper"><b>A</b><strong>上肢 A</strong><br><span>胸 · 背 · 肩 · 手臂</span></div>
+      <div class="day lower"><b>B</b><strong>下肢 A</strong><br><span>腿 · 臀 · 核心</span></div>
+      <div class="day rest"><b>↗</b><strong>恢复</strong><br><span>步行 · 轻有氧</span></div>
+      <div class="day upper"><b>C</b><strong>上肢 B</strong><br><span>上胸 · 背 · 肩后束</span></div>
+      <div class="day lower"><b>D</b><strong>下肢 B</strong><br><span>腿 · 臀 · 核心</span></div>
+      <div class="day rest"><b>↗</b><strong>恢复</strong><br><span>轻有氧或休息</span></div>
+    </div>
+    <p class="note" style="margin-top:12px">每次力量训练约60–75分钟，包含热身与正式组。训练前做5–10分钟轻度热身，并为当天主要动作增加递增热身组。</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div class="index">03</div><div><h2>四次力量训练内容</h2><p class="deck">以原有上下肢分化为基础，保留主要复合动作，补足上胸、肩后束与小腿。表格中的组数均为正式工作组，不含热身组。</p></div></div>
+    <p class="note">点击插图放大　 /　 单帧动作示意，仅供识别动作与器械。</p><div class="workout-grid">
+      <article id="A" class="workout">
+        <div class="workout-head"><div><span class="pill blue">A / UPPER</span><h3>上肢 A</h3><div class="focus">胸、背、肩、手臂</div></div><div class="eyebrow">01</div></div>
+        <div class="plates"><button aria-label="放大杠铃卧推示意图"><svg viewBox="0 0 180 160" role="img" aria-label="杠铃卧推示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 100H114M32 100V143M100 100V143" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M99 87 125 86 133 142 147 142" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M99 87 125 86" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M34 86 56 86" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M56 86 101 87" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="34" cy="86" r="10" fill="#1F3B32"/><path d="M53 85 47 58 55 30" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M58 86 59 58 55 30" stroke="#B4532A" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="55" cy="30" r="7" fill="#1F3B32"/><circle cx="55" cy="30" r="2" fill="white"/><circle cx="55" cy="30" r="12" fill="#1F3B32"/><circle cx="55" cy="30" r="3" fill="white"/></svg><small>A / 01　＋</small><b>杠铃卧推</b><em>4 × 8–10</em></button><button aria-label="放大高位下拉示意图"><svg viewBox="0 0 180 160" role="img" aria-label="高位下拉示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M51 103H119M73 104V143M110 104V143M90 56V9H156V142" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M85 93 61 105 61 142 50 143" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M85 93 61 105" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M95 93 119 105 119 142 130 143" stroke="#1F3B32" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M95 93 119 105" stroke="#1F3B32" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 47 90 65" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 65 90 92" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="90" cy="47" r="10" fill="#1F3B32"/><path d="M80 64 57 85 45 57" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M100 64 123 85 135 57" stroke="#B4532A" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 63 52 55H128L148 63" stroke="#1F3B32" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><small>A / 02　＋</small><b>高位下拉</b><em>3 × 8–12</em></button><button aria-label="放大坐姿哑铃推举示意图"><svg viewBox="0 0 180 160" role="img" aria-label="坐姿哑铃推举示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M51 103H119M73 104V143M110 104V143" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M85 93 61 105 61 142 50 143" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M85 93 61 105" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M95 93 119 105 119 142 130 143" stroke="#1F3B32" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M95 93 119 105" stroke="#1F3B32" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 37 90 56" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 56 90 92" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="90" cy="37" r="10" fill="#1F3B32"/><path d="M80 55 69 39 68 15" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M100 55 111 39 112 15" stroke="#B4532A" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="68" cy="15" r="7" fill="#1F3B32"/><circle cx="68" cy="15" r="2" fill="white"/><circle cx="112" cy="15" r="7" fill="#1F3B32"/><circle cx="112" cy="15" r="2" fill="white"/></svg><small>A / 03　＋</small><b>坐姿哑铃推举</b><em>3 × 10–12</em></button><button aria-label="放大坐姿划船示意图"><svg viewBox="0 0 180 160" role="img" aria-label="坐姿划船示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 108H82M48 108V142M140 133L156 103M160 142V38" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M58 97 106 94 143 125 149 115" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M58 97 106 94" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M51 43 54 62" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M54 62 58 97" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="51" cy="43" r="10" fill="#1F3B32"/><path d="M54 61 40 86 78 84" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M56 60 36 82 75 80" stroke="#B4532A" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M75 80 160 82" stroke="#1F3B32" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><small>A / 04　＋</small><b>坐姿划船</b><em>3 × 10–12</em></button><button aria-label="放大哑铃侧平举示意图"><svg viewBox="0 0 180 160" role="img" aria-label="哑铃侧平举示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 0" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M83 85 76 115 74 142 62 143" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M83 85 76 115" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M97 85 104 115 106 142 118 143" stroke="#1F3B32" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M97 85 104 115" stroke="#1F3B32" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 22 90 41" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 41 90 84" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="90" cy="22" r="10" fill="#1F3B32"/><path d="M81 42 52 39 24 43" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M99 42 128 39 156 43" stroke="#B4532A" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24" cy="43" r="7" fill="#1F3B32"/><circle cx="24" cy="43" r="2" fill="white"/><circle cx="156" cy="43" r="7" fill="#1F3B32"/><circle cx="156" cy="43" r="2" fill="white"/></svg><small>A / 05　＋</small><b>哑铃侧平举</b><em>3 × 12–15</em></button><button aria-label="放大绳索下压示意图"><svg viewBox="0 0 180 160" role="img" aria-label="绳索下压示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M145 143V12H90M135 47V131H155V47Z" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M63 84 58 111 52 142 65 142" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M63 84 58 111" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M63 84 78 112 80 142 94 142" stroke="#1F3B32" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M63 84 78 112" stroke="#1F3B32" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M70 23 68 42" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M68 42 63 84" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70" cy="23" r="10" fill="#1F3B32"/><path d="M66 42 72 68 80 95" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M70 42 78 68 87 95" stroke="#B4532A" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M84 95 110 12" stroke="#1F3B32" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M76 95H94" stroke="#1F3B32" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><small>A / 06　＋</small><b>绳索下压</b><em>2 × 12–15</em></button></div>
+        <div class="tip">训练后可做20分钟坡度走；若时间紧张，优先完成力量训练。</div>
+      </article>
+      <article id="B" class="workout">
+        <div class="workout-head"><div><span class="pill orange">B / LOWER</span><h3>下肢 A</h3><div class="focus">腿、臀、核心</div></div><div class="eyebrow">02</div></div>
+        <div class="plates"><button aria-label="放大杠铃深蹲示意图"><svg viewBox="0 0 180 160" role="img" aria-label="杠铃深蹲示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 0" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M67 99 113 96 95 141 110 142" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M67 99 113 96" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M105 37 96 55" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M96 55 67 99" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="105" cy="37" r="10" fill="#1F3B32"/><path d="M95 56 84 72 107 55" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M98 56 90 74 111 54" stroke="#B4532A" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="95" cy="54" r="13" fill="#1F3B32"/><circle cx="95" cy="54" r="4" fill="white"/></svg><small>B / 01　＋</small><b>杠铃深蹲</b><em>4 × 8–10</em></button><button aria-label="放大罗马尼亚硬拉示意图"><svg viewBox="0 0 180 160" role="img" aria-label="罗马尼亚硬拉示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 0" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M64 78 93 103 86 142 101 142" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M64 78 93 103" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M133 49 114 56" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M114 56 64 78" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="133" cy="49" r="10" fill="#1F3B32"/><path d="M110 55 107 82 106 111" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M116 56 113 82 110 111" stroke="#B4532A" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="110" cy="111" r="13" fill="#1F3B32"/><circle cx="110" cy="111" r="4" fill="white"/></svg><small>B / 02　＋</small><b>罗马尼亚硬拉</b><em>3 × 8–12</em></button><button aria-label="放大坐姿腿屈伸示意图"><svg viewBox="0 0 180 160" role="img" aria-label="坐姿腿屈伸示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M51 103H119M73 104V143M110 104V143M45 46L54 102M106 98L139 98" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M62 92 106 94 149 93 153 82" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M62 92 106 94" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M51 35 54 54" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M54 54 61 92" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="51" cy="35" r="10" fill="#1F3B32"/><path d="M54 56 47 80 66 98" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="138" cy="98" r="7" fill="#1F3B32"/></svg><small>B / 03　＋</small><b>坐姿腿屈伸</b><em>3 × 12–15</em></button><button aria-label="放大腿弯举示意图"><svg viewBox="0 0 180 160" role="img" aria-label="腿弯举示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 102H142M40 102V142M124 102V142M135 100L151 58" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M104 85 136 89 148 47 160 47" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M104 85 136 89" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 90 60 88" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 88 104 85" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="38" cy="90" r="10" fill="#1F3B32"/><path d="M58 88 43 111 35 98" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="151" cy="58" r="8" fill="#1F3B32"/></svg><small>B / 04　＋</small><b>腿弯举</b><em>3 × 12–15</em></button><button aria-label="放大髋外展示意图"><svg viewBox="0 0 180 160" role="img" aria-label="髋外展示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M51 103H119M73 104V143M110 104V143M72 137L27 108M108 137L153 108" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M84 92 39 104 40 140 29 141" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M84 92 39 104" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M96 92 141 104 140 140 151 141" stroke="#1F3B32" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M96 92 141 104" stroke="#1F3B32" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 33 90 52" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 52 90 91" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="90" cy="33" r="10" fill="#1F3B32"/><path d="M81 54 64 78 68 99" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M99 54 116 78 112 99" stroke="#B4532A" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M27 94V114M153 94V114" stroke="#B4532A" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><small>B / 05　＋</small><b>髋外展</b><em>2 × 12–15</em></button><button aria-label="放大悬垂举腿示意图"><svg viewBox="0 0 180 160" role="img" aria-label="悬垂举腿示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M27 12H122M27 12V143" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M75 109 111 104 145 99 155 104" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M75 109 111 104" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M75 50 75 68" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M75 68 75 109" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="75" cy="50" r="10" fill="#1F3B32"/><path d="M74 67 62 40 61 13" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M78 66 88 40 88 13" stroke="#B4532A" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><small>B / 06　＋</small><b>悬垂举腿</b><em>3 × 12–15</em></button></div>
+        <div class="tip">训练后可做15–20分钟轻度椭圆机；下肢疲劳明显时可省略。</div>
+      </article>
+      <article id="C" class="workout">
+        <div class="workout-head"><div><span class="pill blue">C / UPPER</span><h3>上肢 B</h3><div class="focus">上胸、背、肩后束、手臂</div></div><div class="eyebrow">03</div></div>
+        <div class="plates"><button aria-label="放大上斜哑铃卧推示意图"><svg viewBox="0 0 180 160" role="img" aria-label="上斜哑铃卧推示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 57L88 110H122M68 93V142M109 110V142" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M98 99 131 102 133 142 148 142" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M98 99 131 102" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M47 54 61 68" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M61 68 98 99" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="47" cy="54" r="10" fill="#1F3B32"/><path d="M57 68 45 43 46 16" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M66 68 76 44 76 16" stroke="#B4532A" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="46" cy="16" r="7" fill="#1F3B32"/><circle cx="46" cy="16" r="2" fill="white"/><circle cx="76" cy="16" r="7" fill="#1F3B32"/><circle cx="76" cy="16" r="2" fill="white"/></svg><small>C / 01　＋</small><b>上斜哑铃卧推</b><em>3 × 8–12</em></button><button aria-label="放大高位下拉示意图"><svg viewBox="0 0 180 160" role="img" aria-label="高位下拉示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M51 103H119M73 104V143M110 104V143M90 56V9H156V142" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M85 93 61 105 61 142 50 143" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M85 93 61 105" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M95 93 119 105 119 142 130 143" stroke="#1F3B32" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M95 93 119 105" stroke="#1F3B32" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 47 90 65" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 65 90 92" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="90" cy="47" r="10" fill="#1F3B32"/><path d="M80 64 57 85 45 57" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M100 64 123 85 135 57" stroke="#B4532A" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M32 63 52 55H128L148 63" stroke="#1F3B32" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><small>C / 02　＋</small><b>高位下拉</b><em>3 × 10–12</em></button><button aria-label="放大胸托划船示意图"><svg viewBox="0 0 180 160" role="img" aria-label="胸托划船示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M45 109H75M76 93L110 60M100 72V142M157 142V68" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M55 98 77 111 50 141 37 142" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M55 98 77 111" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M55 98 111 111 127 142 141 142" stroke="#1F3B32" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M55 98 111 111" stroke="#1F3B32" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M110 39 96 56" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M96 56 55 98" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="110" cy="39" r="10" fill="#1F3B32"/><path d="M96 56 66 43 76 76" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M97 57 61 53 72 83" stroke="#B4532A" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M72 83L157 84" stroke="#8C9A93" stroke-width="2" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="72" cy="83" r="7" fill="#1F3B32"/><circle cx="72" cy="83" r="2" fill="white"/></svg><small>C / 03　＋</small><b>胸托划船</b><em>3 × 10–12</em></button><button aria-label="放大反向蝴蝶机示意图"><svg viewBox="0 0 180 160" role="img" aria-label="反向蝴蝶机示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M51 103H119M73 104V143M110 104V143M25 72V15H155V72M90 15V99" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M85 93 61 105 61 142 50 143" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M85 93 61 105" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M95 93 119 105 119 142 130 143" stroke="#1F3B32" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M95 93 119 105" stroke="#1F3B32" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 38 90 56" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 56 90 92" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="90" cy="38" r="10" fill="#1F3B32"/><path d="M81 57 50 58 25 56" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M99 57 130 58 155 56" stroke="#B4532A" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M25 44V66M155 44V66" stroke="#1F3B32" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><small>C / 04　＋</small><b>反向蝴蝶机</b><em>3 × 12–15</em></button><button aria-label="放大哑铃侧平举示意图"><svg viewBox="0 0 180 160" role="img" aria-label="哑铃侧平举示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 0" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M83 85 76 115 74 142 62 143" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M83 85 76 115" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M97 85 104 115 106 142 118 143" stroke="#1F3B32" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M97 85 104 115" stroke="#1F3B32" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 22 90 41" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 41 90 84" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="90" cy="22" r="10" fill="#1F3B32"/><path d="M81 42 52 39 24 43" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M99 42 128 39 156 43" stroke="#B4532A" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="24" cy="43" r="7" fill="#1F3B32"/><circle cx="24" cy="43" r="2" fill="white"/><circle cx="156" cy="43" r="7" fill="#1F3B32"/><circle cx="156" cy="43" r="2" fill="white"/></svg><small>C / 05　＋</small><b>哑铃侧平举</b><em>3 × 12–15</em></button><button aria-label="放大哑铃弯举示意图"><svg viewBox="0 0 180 160" role="img" aria-label="哑铃弯举示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 0" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M83 85 76 115 74 142 62 143" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M83 85 76 115" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M97 85 104 115 106 142 118 143" stroke="#1F3B32" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M97 85 104 115" stroke="#1F3B32" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 22 90 41" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 41 90 84" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="90" cy="22" r="10" fill="#1F3B32"/><path d="M80 42 64 69 57 44" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M100 42 116 69 123 44" stroke="#B4532A" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="57" cy="44" r="7" fill="#1F3B32"/><circle cx="57" cy="44" r="2" fill="white"/><circle cx="123" cy="44" r="7" fill="#1F3B32"/><circle cx="123" cy="44" r="2" fill="white"/></svg><small>C / 06　＋</small><b>哑铃弯举</b><em>2 × 10–15</em></button></div>
+        <div class="tip">训练后可做20分钟坡度走。肩部动作以控制轨迹为先，不借力甩动。</div>
+      </article>
+      <article id="D" class="workout">
+        <div class="workout-head"><div><span class="pill orange">D / LOWER</span><h3>下肢 B</h3><div class="focus">腿、臀、核心、小腿</div></div><div class="eyebrow">04</div></div>
+        <div class="plates"><button aria-label="放大腿举示意图"><svg viewBox="0 0 180 160" role="img" aria-label="腿举示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M19 69L67 130H100M50 143L161 32M121 34L150 64" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M78 117 84 63 131 55 139 64" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M78 117 84 63" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M35 67 48 83" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 83 78 117" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="35" cy="67" r="10" fill="#1F3B32"/><path d="M48 84 52 110 78 125" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><small>D / 01　＋</small><b>腿举</b><em>4 × 10–12</em></button><button aria-label="放大臀推示意图"><svg viewBox="0 0 180 160" role="img" aria-label="臀推示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M20 101H65M32 101V143M58 101V143" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M98 88 138 89 138 142 155 142" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M98 88 138 89" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M29 78 50 89" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 89 98 88" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="29" cy="78" r="10" fill="#1F3B32"/><path d="M51 89 75 98 96 87" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="98" cy="87" r="14" fill="#1F3B32"/><circle cx="98" cy="87" r="4" fill="white"/></svg><small>D / 02　＋</small><b>臀推</b><em>3 × 10–12</em></button><button aria-label="放大腿弯举示意图"><svg viewBox="0 0 180 160" role="img" aria-label="腿弯举示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M22 102H142M40 102V142M124 102V142M135 100L151 58" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M104 85 136 89 148 47 160 47" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M104 85 136 89" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M38 90 60 88" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 88 104 85" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="38" cy="90" r="10" fill="#1F3B32"/><path d="M58 88 43 111 35 98" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="151" cy="58" r="8" fill="#1F3B32"/></svg><small>D / 03　＋</small><b>腿弯举</b><em>3 × 12–15</em></button><button aria-label="放大坐姿腿屈伸示意图"><svg viewBox="0 0 180 160" role="img" aria-label="坐姿腿屈伸示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M51 103H119M73 104V143M110 104V143M45 46L54 102M106 98L139 98" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M62 92 106 94 149 93 153 82" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M62 92 106 94" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M51 35 54 54" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M54 54 61 92" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="51" cy="35" r="10" fill="#1F3B32"/><path d="M54 56 47 80 66 98" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="138" cy="98" r="7" fill="#1F3B32"/></svg><small>D / 04　＋</small><b>坐姿腿屈伸</b><em>2 × 12–15</em></button><button aria-label="放大髋外展示意图"><svg viewBox="0 0 180 160" role="img" aria-label="髋外展示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M51 103H119M73 104V143M110 104V143M72 137L27 108M108 137L153 108" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M84 92 39 104 40 140 29 141" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M84 92 39 104" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M96 92 141 104 140 140 151 141" stroke="#1F3B32" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M96 92 141 104" stroke="#1F3B32" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 33 90 52" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 52 90 91" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="90" cy="33" r="10" fill="#1F3B32"/><path d="M81 54 64 78 68 99" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M99 54 116 78 112 99" stroke="#B4532A" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M27 94V114M153 94V114" stroke="#B4532A" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><small>D / 05　＋</small><b>髋外展</b><em>2 × 12–15</em></button><button aria-label="放大平板支撑示意图"><svg viewBox="0 0 180 160" role="img" aria-label="平板支撑示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M0 0" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M94 115 125 123 156 131 151 143" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M94 115 125 123" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M29 98 48 103" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M48 103 94 115" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="29" cy="98" r="10" fill="#1F3B32"/><path d="M48 103 46 141 17 142" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M51 103 53 141 26 142" stroke="#B4532A" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg><small>D / 06　＋</small><b>平板支撑</b><em>3 × 30–60秒</em></button><button aria-label="放大提踵示意图"><svg viewBox="0 0 180 160" role="img" aria-label="提踵示意图"><path d="M14 148H166" stroke="#BBCCC1" stroke-width="1" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M96 147H121" stroke="#8C9A93" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M86 79 86 108 86 134 101 142" stroke="#536960" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M86 79 86 108" stroke="#405C52" stroke-width="13" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M86 19 86 38" stroke="#1F3B32" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M86 38 86 79" stroke="#1F3B32" stroke-width="21" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="86" cy="19" r="10" fill="#1F3B32"/><path d="M86 39 96 61 99 87" stroke="#D38A66" stroke-width="8" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="99" cy="87" r="7" fill="#1F3B32"/><circle cx="99" cy="87" r="2" fill="white"/></svg><small>D / 07　＋</small><b>提踵</b><em>3 × 12–15</em></button></div>
+        <div class="tip">臀推与腿举保持动作稳定；不要为了完成次数牺牲活动幅度和控制。</div>
+      </article>
+    </div>
+    <div class="two-col" style="margin-top:16px">
+      <div class="panel blue"><div class="eyebrow">Rest intervals</div><h3>组间休息</h3><p style="margin:0;font-size:13px">深蹲、卧推、硬拉等主要复合动作：2–3分钟。其他复合动作：90–150秒。孤立动作：60–90秒。</p></div>
+      <div class="panel orange"><div class="eyebrow">Training effort</div><h3>训练强度</h3><p style="margin:0;font-size:13px">大部分工作组保留1–3次余力。达到目标次数上限且动作标准后，再小幅增加重量。避免每组力竭。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div class="index">04</div><div><h2>日常活动与有氧</h2><p class="deck">当前日均步数不足3000步，这是优先改善的环节。循序渐进增加步数，比突然堆叠大量高强度有氧更容易坚持。</p></div></div>
+    <div class="panel">
+      <div class="eyebrow">Daily steps / progressive target</div>
+      <div class="bars">
+        <div class="barline"><span>第1–2周</span><div class="track"><div class="fill" style="width:40%"></div></div><strong>约4000步</strong></div>
+        <div class="barline"><span>第3–4周</span><div class="track"><div class="fill" style="width:60%"></div></div><strong>5000–6000步</strong></div>
+        <div class="barline"><span>第5周以后</span><div class="track"><div class="fill" style="width:80%"></div></div><strong>7000–8000步</strong></div>
+      </div>
+      <p class="note" style="margin:18px 0 0">可拆分为早餐后10分钟、午餐后15分钟、晚餐后20分钟。步数目标按实际恢复情况调整，不必为了达标在疲劳时硬走。</p>
+    </div>
+    <div class="two-col" style="margin-top:14px">
+      <div class="panel green"><div class="eyebrow">Strength days</div><h3>力量训练日</h3><p style="font-size:13px;margin:0">上肢后坡度走约20分钟；下肢后椭圆机15–20分钟。若下肢训练后疲劳，减少或取消有氧。</p></div>
+      <div class="panel"><div class="eyebrow">Recovery day</div><h3>恢复日</h3><p style="font-size:13px;margin:0">每周可安排一次30–40分钟低强度有氧，如散步、骑行或椭圆机。强度以能说短句、但不适合轻松唱歌为参考。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div class="index">05</div><div><h2>饮食结构</h2><p class="deck">先连续执行两周，建立可重复的饮食节奏。训练时间不固定，因此按训练前后调整餐次，不必规定必须几点吃。</p></div></div>
+    <div class="two-col">
+      <div class="panel dark">
+        <div class="eyebrow">Daily nutrition</div>
+        <div class="bigline">1950–2000 <span style="font-size:16px">kcal</span></div>
+        <table style="color:#FFFCF5">
+          <tr><td>蛋白质</td><td><b>约150g</b></td></tr>
+          <tr><td>脂肪</td><td><b>60–65g</b></td></tr>
+          <tr><td>碳水</td><td><b>190–210g</b></td></tr>
+        </table>
+        <p class="small" style="margin-top:12px">营养素克数与总热量为近似目标，允许日常小幅波动。蛋白质分配到3–4餐，每餐约30–45g。</p>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">Simple rules</div><h3>执行原则</h3>
+        <ul style="font-size:13px;padding-left:18px;margin:0">
+          <li>每餐有明确的蛋白质来源。</li>
+          <li>保留米饭、燕麦、面包等主食。</li>
+          <li>记录烹饪油、酱料、饮料和零食。</li>
+          <li>休息日也保持蛋白质摄入。</li>
+          <li>不因晚上训练而取消训练后正餐。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="food-grid" style="margin-top:14px">
+      <div class="meal"><div class="time">MEAL 01</div><h3>早餐</h3><p>鸡蛋、牛奶、全麦面包、香蕉或燕麦。</p><div class="kcal">优先补充蛋白质与碳水</div></div>
+      <div class="meal"><div class="time">MEAL 02</div><h3>午餐</h3><p>米饭、鸡胸肉或瘦肉、足量蔬菜。</p><div class="kcal">主食 + 蛋白质 + 蔬菜</div></div>
+      <div class="meal"><div class="time">MEAL 03</div><h3>加餐</h3><p>无糖酸奶、水果；蛋白质不足时补乳清。</p><div class="kcal">按当天需要灵活安排</div></div>
+      <div class="meal"><div class="time">MEAL 04</div><h3>晚餐</h3><p>米饭、鱼肉或瘦牛肉、蔬菜。</p><div class="kcal">训练后正常进食</div></div>
+    </div>
+    <p class="note" style="margin-top:12px">热量是基于身高、体重、年龄范围和低日常活动量的初始估算，并非精确测量值。实际需求需根据连续2–3周的体重平均趋势、饥饿感和训练表现校准。</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div class="index">06</div><div><h2>阶段推进与复盘</h2><p class="deck">体重不必每周直线下降。使用7天平均体重，减少水分波动带来的误判；每周固定条件测量腰围。</p></div></div>
+    <div class="progress">
+      <div class="phase"><div class="weeks">WEEK 01–02</div><h3>建立节奏</h3><p>适应热量目标、记录饮食，将步数提高到约4000步。</p></div>
+      <div class="phase"><div class="weeks">WEEK 03–06</div><h3>稳定推进</h3><p>步数提高至5000–6000步，观察周平均体重和训练状态。</p></div>
+      <div class="phase"><div class="weeks">WEEK 07–10</div><h3>巩固习惯</h3><p>逐步达到7000–8000步，维持力量表现与睡眠。</p></div>
+      <div class="phase"><div class="weeks">WEEK 11–20</div><h3>按数据调整</h3><p>接近阶段目标时放慢速度，不为赶进度大幅削减热量。</p></div>
+    </div>
+    <div class="chart-wrap" style="margin-top:16px">
+      <div class="chart-title"><strong>参考体重轨迹</strong><span>示意目标，不是必须达成的周计划</span></div>
+      <svg viewBox="0 0 520 222" role="img" aria-label="16周参考线，从75公斤至70公斤"><path d="M52 20H487" stroke="#CDD4CA"/><text x="4" y="25" font-size="14">75 kg</text><path d="M52 54H487" stroke="#CDD4CA"/><text x="4" y="59" font-size="14">74 kg</text><path d="M52 88H487" stroke="#CDD4CA"/><text x="4" y="93" font-size="14">73 kg</text><path d="M52 122H487" stroke="#CDD4CA"/><text x="4" y="127" font-size="14">72 kg</text><path d="M52 156H487" stroke="#CDD4CA"/><text x="4" y="161" font-size="14">71 kg</text><path d="M52 190H487" stroke="#CDD4CA"/><text x="4" y="195" font-size="14">70 kg</text><path d="M52 20L484 190" stroke="#1F3B32" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="52" cy="20.0" r="4" fill="#1F3B32"/><text x="52" y="216" text-anchor="middle" font-size="14">0周</text><circle cx="160" cy="62.5" r="4" fill="#1F3B32"/><text x="160" y="216" text-anchor="middle" font-size="14">4周</text><circle cx="268" cy="105.0" r="4" fill="#1F3B32"/><text x="268" y="216" text-anchor="middle" font-size="14">8周</text><circle cx="376" cy="147.5" r="4" fill="#1F3B32"/><text x="376" y="216" text-anchor="middle" font-size="14">12周</text><circle cx="484" cy="190.0" r="4" fill="#1F3B32"/><text x="484" y="216" text-anchor="middle" font-size="14">16周</text></svg>
+    </div>
+    <div class="two-col" style="margin-top:14px">
+      <div class="panel green"><div class="eyebrow">If progress stalls</div><h3>连续两周没有下降</h3><p style="font-size:13px;margin:0">先核对饮食记录、周平均步数和称重条件。确认执行稳定后，再考虑每天减少约100–150 kcal，或小幅增加步行。</p></div>
+      <div class="panel orange"><div class="eyebrow">If performance drops</div><h3>体重降得过快或力量下滑</h3><p style="font-size:13px;margin:0">适当增加热量、减少额外有氧或安排恢复。持续疲劳、头晕、异常心悸时停止加量并寻求专业评估。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div class="index">07</div><div><h2>每日执行清单</h2><p class="deck">勾选完成情况。清单仅用于本次打开页面时记录，不会上传或保存到云端。</p></div></div>
+    <div class="checklist" id="checklist">
+      <label class="check"><input type="checkbox">完成当天计划内的力量训练（如安排）</label>
+      <label class="check"><input type="checkbox">完成当天步数目标</label>
+      <label class="check"><input type="checkbox">蛋白质摄入约150g</label>
+      <label class="check"><input type="checkbox">热量控制在目标范围附近</label>
+      <label class="check"><input type="checkbox">饮水充足</label>
+      <label class="check"><input type="checkbox">睡眠争取达到7–9小时</label>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>TRAIN SMART · EAT CONSISTENTLY · RECOVER WELL</span>
+    <span>个人执行参考｜每2–3周根据实际数据复盘</span>
+  </footer>
+</main>
+<dialog><div></div><button onclick="this.parentNode.close()">关闭 ×</button></dialog><script>
+const modal=document.querySelector('dialog');document.querySelectorAll('.plates button').forEach(b=>b.onclick=()=>{modal.firstElementChild.innerHTML=b.innerHTML;modal.showModal()});modal.onclick=e=>{if(e.target===modal)modal.close()}
+</script></body>
+</html>
