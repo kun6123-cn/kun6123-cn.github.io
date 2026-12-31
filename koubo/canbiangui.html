@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>餐边柜，别做满｜口播逐字稿 v3 定稿 · 提词页</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+/* ===== 基础变量 ===== */
+:root{
+  --ink:#1C1B19;--ink2:#2B2926;--body:#4A463F;--muted:#8A8375;
+  --paper:#F2EDE4;--paper2:#E9E1D2;--card:#FBF8F1;
+  --gold:#C8971F;--gold2:#A9791A;--red:#BE4A34;
+  --line:rgba(28,27,25,.14);--line-soft:rgba(28,27,25,.08);
+  --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  --max:1680px;
+}
+@media(min-width:2200px){:root{--max:1960px}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.75;letter-spacing:.01em;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--gold);color:#fff}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--gold);z-index:99;transition:width .1s linear}
+
+/* ===== 刊头 ===== */
+.masthead{display:flex;justify-content:space-between;align-items:center;max-width:var(--max);margin:0 auto;padding:26px clamp(20px,3vw,48px) 16px;font-size:12px;letter-spacing:.22em;color:var(--muted)}
+.masthead b{font-weight:500;color:var(--ink);letter-spacing:.18em}
+.masthead .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:10px;vertical-align:1px}
+
+/* ===== Hero ===== */
+.hero{max-width:var(--max);margin:0 auto;padding:36px clamp(20px,3vw,48px) 64px;display:grid;grid-template-columns:1.35fr .65fr;gap:56px;align-items:end}
+.kicker{display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.24em;color:var(--gold2);font-weight:500;margin-bottom:24px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--gold)}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(40px,5.2vw,74px);line-height:1.16;letter-spacing:.01em;margin-bottom:24px}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero .deck{font-size:clamp(16px,1.35vw,18.5px);color:var(--body);max-width:33em;line-height:1.9;margin-bottom:30px}
+.meta-row{display:flex;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta-row div{flex:1 1 22%;min-width:110px;padding:14px 0 14px 10px;border-right:1px solid var(--line-soft)}
+.meta-row div:last-child{border-right:0}
+.meta-row .n{font-family:var(--serif);font-size:clamp(24px,2.2vw,30px);font-weight:700;line-height:1.2;color:var(--ink)}
+.meta-row .n small{font-family:var(--sans);font-size:12px;font-weight:400;color:var(--muted);margin-left:3px}
+.meta-row .l{font-size:11px;letter-spacing:.12em;color:var(--muted);margin-top:4px}
+
+.hero-side{border-top:2px solid var(--ink);padding-top:16px}
+.side-label{font-size:11px;letter-spacing:.2em;color:var(--gold2);font-weight:500;margin-bottom:10px}
+.side-list{list-style:none}
+.side-list li{font-size:13.5px;line-height:1.75;color:var(--body);padding:11px 0;border-bottom:1px solid var(--line-soft);display:grid;grid-template-columns:86px 1fr;gap:12px}
+.side-list li:last-child{border-bottom:0}
+.side-list li span{font-family:var(--serif);font-weight:700;font-size:13px;color:var(--ink);letter-spacing:.03em;white-space:nowrap}
+
+/* ===== 目录 ===== */
+.toc{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,3vw,48px);display:flex;flex-wrap:wrap}
+.toc a{flex:1 1 auto;text-decoration:none;color:var(--ink);font-size:13px;letter-spacing:.06em;padding:13px 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-right:1px solid var(--line-soft);transition:background .18s ease}
+.toc a:first-child{border-left:1px solid var(--line)}
+.toc a i{font-style:normal;font-family:var(--serif);font-size:12px;color:var(--gold2);margin-right:9px;font-weight:600}
+.toc a:hover{background:var(--card)}
+
+/* ===== 章节 ===== */
+.sec{padding-top:88px;scroll-margin-top:8px}
+.sec-inner{max-width:var(--max);margin:0 auto;padding:0 clamp(20px,3vw,48px)}
+.sec-head{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:start;margin-bottom:36px}
+.sec-no{font-family:var(--serif);font-size:15px;letter-spacing:.14em;color:var(--gold2);font-weight:600;padding-top:8px}
+.sec-no::after{content:"";display:block;width:34px;height:1px;background:var(--gold);margin-top:12px}
+.sec-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(28px,3.2vw,44px);line-height:1.22;letter-spacing:.01em}
+.sec-head h2 span{display:block;font-family:var(--sans);font-weight:400;font-size:15px;color:var(--muted);letter-spacing:.03em;margin-top:12px;line-height:1.8;max-width:48em}
+
+/* ===== 01 提词台 ===== */
+.toolbar{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;margin-bottom:30px;background:rgba(242,237,228,.93);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tb-label{font-size:12px;letter-spacing:.18em;color:var(--muted);margin-right:auto}
+.btn{appearance:none;-webkit-appearance:none;border:1px solid var(--ink);background:transparent;color:var(--ink);font-family:var(--sans);font-size:13px;line-height:1.2;padding:8px 16px;border-radius:999px;cursor:pointer;transition:all .18s ease;letter-spacing:.04em;white-space:nowrap}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.done{background:var(--gold);border-color:var(--gold);color:#1C1B19}
+.btn.sm{padding:5px 13px;font-size:11.5px;border-color:var(--line);color:var(--body)}
+.btn.sm:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fs-label{font-size:12px;color:var(--muted);min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+
+.prompter-wrap{display:grid;grid-template-columns:340px minmax(0,1fr);gap:44px;align-items:start}
+.rail{position:sticky;top:74px}
+.rc{border:1px solid var(--line-soft);background:var(--card);padding:18px 18px 14px}
+.rc-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;letter-spacing:.1em;color:var(--muted);margin-bottom:10px}
+.rc-head span:first-child{color:var(--ink);font-weight:500;letter-spacing:.16em}
+.rt-bar{display:flex;height:26px;gap:2px}
+.rt-bar span{display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--paper);letter-spacing:.02em;overflow:hidden;min-width:0;font-variant-numeric:tabular-nums}
+.rt-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:.04em}
+.c1{background:#1C1B19}.c2{background:#8A8375}.c5{background:#C8971F;color:#1C1B19}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:11px;color:var(--body)}
+.legend i{display:inline-block;width:8px;height:8px;margin-right:5px;vertical-align:0}
+.howto{margin-top:22px;font-size:12.5px;line-height:1.85;color:var(--body)}
+.howto .h{font-size:11px;letter-spacing:.2em;color:var(--gold2);font-weight:500;margin-bottom:8px}
+.howto p{padding:5px 0}
+.howto kbd{font-family:var(--sans);font-size:11px;border:1px solid var(--line);border-radius:3px;padding:0 5px;background:var(--card);color:var(--ink)}
+
+.script{--fs:26px}
+.line{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;padding:16px 16px 16px 10px;border-bottom:1px solid var(--line-soft);cursor:pointer;transition:opacity .2s ease,background .2s ease;outline:none}
+.line:hover{background:rgba(28,27,25,.035)}
+.line:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.line .ln{font-family:var(--serif);font-weight:700;font-size:14px;letter-spacing:.05em;color:var(--muted);padding-top:8px;font-variant-numeric:tabular-nums}
+.line .tx{display:block;font-family:var(--sans);font-weight:500;font-size:var(--fs);line-height:1.55;letter-spacing:.01em;color:var(--ink)}
+.line .tx strong{font-weight:700;background:linear-gradient(transparent 68%,rgba(200,151,31,.32) 68%)}
+.line .meta{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:7px;font-size:12px;color:var(--muted);letter-spacing:.02em}
+.line .tc{font-variant-numeric:tabular-nums}
+.line .cue{color:var(--gold2)}
+.line .cue::before{content:"▸ "}
+.line.done{opacity:.34}
+.line.active{opacity:1;background:rgba(200,151,31,.11);box-shadow:inset 3px 0 0 var(--gold)}
+.line.active .ln{color:var(--gold2)}
+
+/* ===== prompter 模式 ===== */
+.hud{display:none}
+body.prompter .masthead,
+body.prompter .hero,
+body.prompter .toc,
+body.prompter .sec:not(#s01),
+body.prompter #progress,
+body.prompter .sec-head,
+body.prompter .rail,
+body.prompter .foot{display:none}
+body.prompter{background:var(--paper)}
+body.prompter #s01{padding-top:0}
+body.prompter .sec-inner{max-width:none;padding:0}
+body.prompter .toolbar{position:fixed;left:0;right:0;top:0;z-index:80;margin:0;padding:8px clamp(16px,3vw,40px);background:rgba(242,237,228,.88);opacity:.42;transition:opacity .2s ease;border-top:0}
+body.prompter .toolbar:hover,body.prompter .toolbar:focus-within{opacity:1}
+body.prompter .tb-label{display:none}
+body.prompter .prompter-wrap{display:block}
+body.prompter .script{max-width:1240px;margin:0 auto;padding:86px 24px 140px}
+body.prompter .line{padding:14px 18px;border-bottom-color:rgba(28,27,25,.06)}
+body.prompter .line .tx{font-size:calc(var(--fs) * 1.15)}
+body.prompter .line .meta{display:none}
+body.prompter .line.done{opacity:.30}
+body.prompter .hud{display:flex;position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:90;align-items:center;gap:16px;background:rgba(28,27,25,.92);color:var(--paper);padding:10px 14px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.2);max-width:calc(100vw - 24px)}
+.hud button{appearance:none;-webkit-appearance:none;background:transparent;border:1px solid rgba(255,255,255,.26);color:#EDE6D6;font-family:var(--sans);font-size:12px;padding:6px 14px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.hud button:hover{background:var(--gold);border-color:var(--gold);color:#1C1B19}
+.hud-info{display:flex;flex-direction:column;align-items:center;min-width:120px;line-height:1.4}
+#hudPos{font-family:var(--serif);font-weight:700;font-size:15px;color:#F7F2E8;font-variant-numeric:tabular-nums}
+#hudTc{font-size:11px;color:#B9B0A0;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+
+/* ===== 02 三段骨架 ===== */
+.stack{display:flex;height:46px;gap:3px}
+.sg{display:flex;align-items:center;justify-content:center;color:var(--paper);font-size:12px;letter-spacing:.1em;white-space:nowrap;overflow:hidden;min-width:0}
+.sg.b1{background:#1C1B19}.sg.b2{background:#8A8375}.sg.b3{background:#C8971F;color:#1C1B19;font-weight:500}
+.stack-scale{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:7px;padding-top:8px;border-top:1px solid var(--line-soft);letter-spacing:.04em;margin-bottom:38px}
+.blocks{display:grid;grid-template-columns:repeat(3,1fr);gap:30px 36px}
+.blk{border-top:2px solid var(--ink);padding-top:14px}
+.blk .num{font-family:var(--serif);font-size:12.5px;letter-spacing:.14em;color:var(--gold2);font-weight:600}
+.blk h3{font-family:var(--serif);font-size:21px;font-weight:900;line-height:1.3;margin:3px 0 5px}
+.blk .stat{font-size:12px;color:var(--muted);letter-spacing:.03em;margin-bottom:9px;font-variant-numeric:tabular-nums}
+.blk p{font-size:13.5px;color:var(--body);line-height:1.85}
+
+/* ===== 03 录前备忘 ===== */
+.memo{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.memo + .memo{margin-top:44px}
+.memo h3{font-family:var(--serif);font-size:20px;font-weight:900;margin-bottom:4px}
+.memo .sub{font-size:12px;color:var(--muted);margin-bottom:8px;letter-spacing:.03em}
+.memo ol{list-style:none;counter-reset:mm}
+.memo ol li{counter-increment:mm;position:relative;padding:11px 0 11px 42px;border-bottom:1px dashed var(--line-soft);font-size:13.5px;line-height:1.8;color:var(--body)}
+.memo ol li::before{content:counter(mm,decimal-leading-zero);position:absolute;left:0;top:13px;font-family:var(--serif);font-size:12.5px;font-weight:700;color:var(--gold2);letter-spacing:.06em}
+.memo ul.plain{list-style:none}
+.memo ul.plain li{position:relative;padding:11px 0 11px 22px;border-bottom:1px dashed var(--line-soft);font-size:13.5px;line-height:1.8;color:var(--body)}
+.memo ul.plain li::before{content:"";position:absolute;left:2px;top:20px;width:6px;height:6px;background:var(--gold);border-radius:50%}
+.memo b{font-weight:500;color:var(--ink)}
+.limit{margin-top:26px;font-size:12px;color:var(--muted);line-height:1.85;border-top:1px solid var(--line);padding-top:14px}
+.limit b{font-weight:500;color:var(--body)}
+.foot{max-width:var(--max);margin:96px auto 0;padding:22px clamp(20px,3vw,48px) 44px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);letter-spacing:.03em}
+.toast{position:fixed;left:50%;bottom:32px;transform:translateX(-50%) translateY(12px);background:var(--ink);color:var(--paper);font-size:12.5px;letter-spacing:.05em;padding:9px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:all .2s ease;z-index:120}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== 响应式 ===== */
+@media (max-width:1180px){
+  .prompter-wrap{grid-template-columns:1fr;gap:28px}
+  .rail{position:static}
+  .blocks{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:36px;padding-top:20px}
+  .blocks{grid-template-columns:1fr}
+  .memo{grid-template-columns:1fr;gap:34px}
+  .sec-head{grid-template-columns:1fr;gap:10px}
+  .sec-no{padding-top:0}
+  .sec-no::after{margin-top:7px}
+  .toc a{flex:1 1 46%}
+  .toolbar{gap:8px}
+  .tb-label{flex:1 1 100%;margin:0 0 2px}
+  .line{grid-template-columns:34px 1fr;gap:10px;padding:14px 6px}
+}
+@media (max-width:560px){
+  body{font-size:15px}
+  .meta-row div{flex:1 1 50%;border-right:0;border-bottom:1px solid var(--line-soft)}
+  .meta-row div:nth-child(2n){border-right:0}
+  .side-list li{grid-template-columns:74px 1fr;gap:8px;font-size:13px}
+  .stack{height:36px}
+  .sg{font-size:0;letter-spacing:0}
+  .rt-bar span{font-size:8px}
+  .line .tx{font-size:max(20px,var(--fs))}
+  body.prompter .line .tx{font-size:calc(var(--fs) * 1.02)}
+  body.prompter .script{padding:78px 12px 140px}
+  body.prompter .line{padding:12px 8px}
+  .hud{gap:8px;padding:8px 10px}
+  .hud button{padding:6px 10px;font-size:11.5px}
+  .hud-info{min-width:92px}
+  #hudPos{font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="masthead">
+  <b><span class="dot"></span>DAKUNSJ · 口播提词</b>
+  <span>v3 定稿 · 2026-12-31</span>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="top">
+  <div class="hero-main">
+    <div class="kicker">口播逐字稿 · v3 定稿</div>
+    <h1>餐边柜，<br><em>别做满。</em></h1>
+    <p class="deck">全屋定制，柜子做得越满越好吗？10 句、146 字，按 4.8 字/秒约 30.5 秒——这页是 v3 定稿，点一句就能跟读，也能直接全屏提词。</p>
+    <div class="meta-row">
+      <div><div class="n">10<small>句</small></div><div class="l">一句一行</div></div>
+      <div><div class="n">146<small>字</small></div><div class="l">去标点</div></div>
+      <div><div class="n">30.5<small>秒</small></div><div class="l">纯念推算</div></div>
+      <div><div class="n">3<small>段</small></div><div class="l">观点 · 例子 · 收尾</div></div>
+    </div>
+  </div>
+  <aside class="hero-side">
+    <div class="side-label">录之前，先记这 4 处</div>
+    <ul class="side-list">
+      <li><span>第 1 句</span>反问，尾音往上扬</li>
+      <li><span>第 3 句</span>「展厅」后停半秒</li>
+      <li><span>第 7 句</span>「慢慢长出来的」放慢</li>
+      <li><span>第 10 句</span>收尾放慢，念完就停</li>
+    </ul>
+  </aside>
+</section>
+
+<nav class="toc" aria-label="页面目录">
+  <a href="#s01"><i>01</i>提词台</a>
+  <a href="#s02"><i>02</i>三段骨架</a>
+  <a href="#s03"><i>03</i>录前备忘</a>
+</nav>
+
+<!-- ===== 01 提词台 ===== -->
+<section class="sec" id="s01">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <div class="sec-no">01</div>
+      <h2>提词台
+        <span>点任意一句开始跟读。空格 / ↓ 下一句，↑ 上一句；A− / A+ 调字号；「全屏提词」只留正文与进度。</span>
+      </h2>
+    </div>
+
+    <div class="toolbar" id="toolbar">
+      <span class="tb-label">提词台 · 点一句亮金线</span>
+      <button class="btn" id="fsDown" type="button" aria-label="缩小字号">A−</button>
+      <span class="fs-label" id="fsVal">26px</span>
+      <button class="btn" id="fsUp" type="button" aria-label="放大字号">A+</button>
+      <button class="btn primary" id="prompterBtn" type="button">全屏提词</button>
+      <button class="btn" id="copyAll" type="button">复制全稿</button>
+    </div>
+
+    <div class="prompter-wrap">
+      <aside class="rail">
+        <div class="rc">
+          <div class="rc-head"><span>节奏条</span><span>10 句 · 30.5s</span></div>
+          <div class="rt-bar" aria-hidden="true">
+            <span class="c1" style="flex:2.7">01</span>
+            <span class="c1" style="flex:1.5">02</span>
+            <span class="c1" style="flex:3.3">03</span>
+            <span class="c2" style="flex:1.7">04</span>
+            <span class="c2" style="flex:2.3">05</span>
+            <span class="c2" style="flex:4.2">06</span>
+            <span class="c2" style="flex:4.4">07</span>
+            <span class="c2" style="flex:3.1">08</span>
+            <span class="c2" style="flex:2.3">09</span>
+            <span class="c5" style="flex:5.0">10</span>
+          </div>
+          <div class="rt-scale"><span>0s</span><span>30.5s</span></div>
+          <div class="legend">
+            <span><i class="c1"></i>亮观点</span>
+            <span><i class="c2"></i>举自己的例子</span>
+            <span><i class="c5"></i>收尾</span>
+          </div>
+        </div>
+        <div class="howto">
+          <div class="h">怎么用</div>
+          <p>1 · 点一句，它亮金线；读过的前面变淡。</p>
+          <p>2 · 进入「全屏提词」后，<kbd>空格</kbd> 或 <kbd>↓</kbd> 往下走一句，<kbd>↑</kbd> 回上一句，<kbd>Esc</kbd> 退出。</p>
+          <p>3 · 字号 20–64px 可调，设置存在本机。</p>
+        </div>
+      </aside>
+
+      <div class="script" id="script">
+        <div class="line" data-i="0" tabindex="0" role="button" aria-label="第 1 句">
+          <span class="ln">01</span>
+          <div class="bd">
+            <span class="tx">全屋定制，柜子做得<strong>越满越好</strong>吗？</span>
+            <div class="meta"><span class="tc">0.0–2.7s · 13字</span><span class="cue">反问，尾音往上扬</span></div>
+          </div>
+        </div>
+        <div class="line" data-i="1" tabindex="0" role="button" aria-label="第 2 句">
+          <span class="ln">02</span>
+          <div class="bd">
+            <span class="tx">收纳确实<strong>更足了</strong>。</span>
+            <div class="meta"><span class="tc">2.7–4.2s · 7字</span><span class="cue">先认下来，别急着转</span></div>
+          </div>
+        </div>
+        <div class="line" data-i="2" tabindex="0" role="button" aria-label="第 3 句">
+          <span class="ln">03</span>
+          <div class="bd">
+            <span class="tx">但也越来越<strong>不像家</strong>，感觉像柜子的<strong>展厅</strong>。</span>
+            <div class="meta"><span class="tc">4.2–7.5s · 16字</span><span class="cue">「展厅」后停半秒</span></div>
+          </div>
+        </div>
+        <div class="line" data-i="3" tabindex="0" role="button" aria-label="第 4 句">
+          <span class="ln">04</span>
+          <div class="bd">
+            <span class="tx">举个<strong>我自己</strong>的例子。</span>
+            <div class="meta"><span class="tc">7.5–9.2s · 8字</span><span class="cue">过渡句，轻着说</span></div>
+          </div>
+        </div>
+        <div class="line" data-i="4" tabindex="0" role="button" aria-label="第 5 句">
+          <span class="ln">05</span>
+          <div class="bd">
+            <span class="tx">我家餐边柜<strong>没做整排定制</strong>。</span>
+            <div class="meta"><span class="tc">9.2–11.5s · 11字</span><span class="cue">「没做」落重</span></div>
+          </div>
+        </div>
+        <div class="line" data-i="5" tabindex="0" role="button" aria-label="第 6 句">
+          <span class="ln">06</span>
+          <div class="bd">
+            <span class="tx">先摆了<strong>成品柜</strong>，后来觉得需要了，再加<strong>高柜和隔板</strong>。</span>
+            <div class="meta"><span class="tc">11.5–15.7s · 20字</span><span class="cue">三样东西一样一样点</span></div>
+          </div>
+        </div>
+        <div class="line" data-i="6" tabindex="0" role="button" aria-label="第 7 句">
+          <span class="ln">07</span>
+          <div class="bd">
+            <span class="tx">手办、游戏卡、孩子的书，都是<strong>随着生活慢慢长出来</strong>的。</span>
+            <div class="meta"><span class="tc">15.7–20.1s · 21字</span><span class="cue">「慢慢长出来的」放慢</span></div>
+          </div>
+        </div>
+        <div class="line" data-i="7" tabindex="0" role="button" aria-label="第 8 句">
+          <span class="ln">08</span>
+          <div class="bd">
+            <span class="tx">咖啡机和杯子也是<strong>后来才有的爱好</strong>。</span>
+            <div class="meta"><span class="tc">20.1–23.2s · 15字</span><span class="cue">「爱好」轻收</span></div>
+          </div>
+        </div>
+        <div class="line" data-i="8" tabindex="0" role="button" aria-label="第 9 句">
+          <span class="ln">09</span>
+          <div class="bd">
+            <span class="tx">设计图上当时<strong>可没有这些</strong>。</span>
+            <div class="meta"><span class="tc">23.2–25.5s · 11字</span><span class="cue">「可没有」带点笑</span></div>
+          </div>
+        </div>
+        <div class="line" data-i="9" tabindex="0" role="button" aria-label="第 10 句">
+          <span class="ln">10</span>
+          <div class="bd">
+            <span class="tx">不要想着把家一次性设计完美，<strong>给未来的生活留一点空间</strong>。</span>
+            <div class="meta"><span class="tc">25.5–30.5s · 24字</span><span class="cue">收尾，慢下来，念完停住</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02 三段骨架 ===== -->
+<section class="sec" id="s02">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <div class="sec-no">02</div>
+      <h2>三段骨架
+        <span>观点 → 例子 → 收尾。例子段占 59.0%，是整条的主体。</span>
+      </h2>
+    </div>
+
+    <div class="stack" aria-hidden="true">
+      <span class="sg b1" style="flex:7.5">01–03 亮观点</span>
+      <span class="sg b2" style="flex:18">04–09 举自己的例子</span>
+      <span class="sg b3" style="flex:5">10 收尾</span>
+    </div>
+    <div class="stack-scale"><span>0s</span><span>7.5s</span><span>25.5s</span><span>30.5s</span></div>
+
+    <div class="blocks">
+      <div class="blk">
+        <div class="num">01–03 · 7.5 秒 · 36 字 · 24.6%</div>
+        <h3>亮观点</h3>
+        <div class="stat">问句开场 → 认一句 → 转个弯</div>
+        <p>先问「柜子做得越满越好吗」，认一句「收纳确实更足了」，再拐到「越来越不像家，感觉像柜子的展厅」。</p>
+      </div>
+      <div class="blk">
+        <div class="num">04–09 · 18.0 秒 · 86 字 · 59.0%</div>
+        <h3>举自己的例子</h3>
+        <div class="stat">成品柜 → 高柜 → 隔板 → 后来添的物件</div>
+        <p>「举个我自己的例子」领出来：先摆了成品柜，后来再加高柜和隔板；手办、游戏卡、孩子的书、咖啡机和杯子，都是随着生活慢慢长出来的。</p>
+      </div>
+      <div class="blk">
+        <div class="num">10 · 5.0 秒 · 24 字 · 16.4%</div>
+        <h3>收尾</h3>
+        <div class="stat">落回你的原话</div>
+        <p>「不要想着把家一次性设计完美，给未来的生活留一点空间。」</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 录前备忘 ===== -->
+<section class="sec" id="s03">
+  <div class="sec-inner">
+    <div class="sec-head">
+      <div class="sec-no">03</div>
+      <h2>录前备忘
+        <span>停连照这条念，拍摄画面沿用 GPT 9 拍稿；这些备注在提词模式下全部隐藏。</span>
+      </h2>
+    </div>
+
+    <div class="memo">
+      <div>
+        <h3>停连 · 7 条</h3>
+        <div class="sub">正文每句下方也标了，提词模式隐藏</div>
+        <ol>
+          <li><b>第 1 句</b>　反问，尾音往上扬，问完停半秒。</li>
+          <li><b>第 3 句</b>　「不像家」「展厅」放慢，「展厅」后停半秒。</li>
+          <li><b>第 4 句</b>　过渡句轻着说，别念成念稿。</li>
+          <li><b>第 6 句</b>　「成品柜」「高柜」「隔板」一个词一个词点出来。</li>
+          <li><b>第 7 句</b>　「慢慢长出来的」放慢；「手办、游戏卡、孩子的书」按节奏连读。</li>
+          <li><b>第 9 句</b>　「可没有这些」带点笑。</li>
+          <li><b>第 10 句</b>　收尾，慢下来，念完就停，不补话。</li>
+        </ol>
+      </div>
+      <div>
+        <h3>拍摄画面 · 10 条</h3>
+        <div class="sub">沿用 GPT 9 拍稿，第 4 句是新增过渡</div>
+        <ul class="plain">
+          <li><b>01</b>　现在餐边区全景，标题跟着第一句话出现。</li>
+          <li><b>02</b>　柜体和收纳细节，给观众一个真实好处。</li>
+          <li><b>03</b>　镜头从柜体移到餐边区可摆放、可变化的位置。</li>
+          <li><b>04</b>　过渡句，镜头留在餐边区（GPT 原稿无这一拍）。</li>
+          <li><b>05</b>　现在餐边区域的整体镜头。</li>
+          <li><b>06</b>　成品柜、高柜和隔板依次给近景。</li>
+          <li><b>07</b>　物件特写快速切换：手办、游戏卡、孩子的书。</li>
+          <li><b>08</b>　咖啡机、杯具和日常使用状态。</li>
+          <li><b>09</b>　停半拍，落在现在真实的生活物件上。</li>
+          <li><b>10</b>　拉回餐边区全景，留一点停顿收尾。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="memo">
+      <div>
+        <h3>改稿轨迹</h3>
+        <div class="sub">2026-12-26 v2 → 2026-12-31 v3</div>
+        <ul class="plain">
+          <li><b>底稿</b>　v2（7 句 / 128 字 / 25 秒）→ GPT《全屋定制口播脚本》9 拍打底。</li>
+          <li><b>第 1 句</b>　「设计师自己家…」→「全屋定制，柜子做得越满越好吗？」</li>
+          <li><b>第 3 句</b>　用你口述原话「但也越来越不像家，感觉像柜子的展厅。」</li>
+          <li><b>第 4 句</b>　加回过渡「举个我自己的例子。」</li>
+          <li><b>第 7 / 8 句</b>　改成「……随着生活慢慢长出来的」「……后来才有的爱好。」</li>
+          <li><b>第 10 句</b>　沿用原话收尾。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>待确认 · 3 条</h3>
+        <div class="sub">不挡开拍</div>
+        <ul class="plain">
+          <li><b>标题</b>　用《餐边柜，别做满》，还是 GPT 稿的封面句「柜子做满了，家就更好住？」——发布前定。</li>
+          <li><b>第 4 句画面</b>　新增过渡句，GPT 原稿没有对应画面；录时镜头留在餐边区即可。</li>
+          <li><b>时长</b>　30.5 秒是按 4.8 字/秒的推算，未试念；含停顿约 32–33 秒。</li>
+        </ul>
+        <div class="limit">
+          <b>已知局限</b>　字数按去标点 146 字；时长按 4.8 字/秒推算，未试念，±10%；全稿没有可抄数字（餐边柜宽、隔板离地高度未量）；30.5 秒超出 25 秒线（30 天复盘 ≤25 秒 7 条完播均值 16.1%、&gt;25 秒 2 条 5.3%，属观察非因果）；未生成分镜参考图。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>阿倪 · NeeBot ｜ 祝造空间 · 短视频内容创作 ｜ 2026-12-31 ｜ v3 定稿</span>
+  <span>10 句 · 146 字 · 30.5 秒（按 4.8 字/秒推算，未试念，±10%）</span>
+</footer>
+
+<div class="hud" id="hud" aria-hidden="true">
+  <button type="button" id="hudPrev">↑ 上一句</button>
+  <div class="hud-info"><span id="hudPos">— / 10</span><span id="hudTc">点一句或按 ↓ 开始</span></div>
+  <button type="button" id="hudNext">下一句 ↓</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var body = document.body;
+  var script = document.getElementById('script');
+  var lines = Array.prototype.slice.call(document.querySelectorAll('.line'));
+  var progress = document.getElementById('progress');
+  var fsKey = 'cbbkj_v3_fs';
+  var fs = 26;
+  var cur = -1;
+  var toastTimer = null;
+
+  /* 滚动进度 */
+  function onScroll(){
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    var p = h > 0 ? (window.scrollY / h) : 0;
+    progress.style.width = (Math.max(0, Math.min(1, p)) * 100) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  /* 字号 */
+  var saved = null;
+  try { saved = parseInt(localStorage.getItem(fsKey), 10); } catch (e) {}
+  if (saved && saved >= 20 && saved <= 64) {
+    fs = saved;
+  } else if (window.innerWidth < 700) {
+    fs = 20;
+  }
+  function applyFs(){
+    script.style.setProperty('--fs', fs + 'px');
+    document.getElementById('fsVal').textContent = fs + 'px';
+    try { localStorage.setItem(fsKey, String(fs)); } catch (e) {}
+  }
+  function stepFs(d){
+    fs = Math.max(20, Math.min(64, fs + d));
+    applyFs();
+  }
+  document.getElementById('fsDown').addEventListener('click', function(){ stepFs(-2); });
+  document.getElementById('fsUp').addEventListener('click', function(){ stepFs(2); });
+  applyFs();
+
+  /* 逐句状态 */
+  function pad(n){ return n < 10 ? '0' + n : String(n); }
+  function paint(scroll){
+    for (var i = 0; i < lines.length; i++) {
+      lines[i].classList.toggle('active', i === cur);
+      lines[i].classList.toggle('done', cur >= 0 && i < cur);
+    }
+    var hp = document.getElementById('hudPos');
+    var ht = document.getElementById('hudTc');
+    if (cur >= 0) {
+      hp.textContent = pad(cur + 1) + ' / ' + lines.length;
+      var tcEl = lines[cur].querySelector('.tc');
+      ht.textContent = tcEl ? tcEl.textContent.split(' · ')[0] : '';
+    } else {
+      hp.textContent = '— / ' + lines.length;
+      ht.textContent = '点一句或按 ↓ 开始';
+    }
+    if (scroll && cur >= 0) {
+      try { lines[cur].scrollIntoView({ block: 'center', behavior: body.classList.contains('prompter') ? 'auto' : 'smooth' }); } catch (e) { lines[cur].scrollIntoView(); }
+    }
+  }
+  function setCur(i, scroll){
+    cur = Math.max(0, Math.min(lines.length - 1, i));
+    paint(scroll);
+  }
+  function next(){
+    if (cur < 0) { setCur(0, true); return; }
+    if (cur < lines.length - 1) setCur(cur + 1, true);
+  }
+  function prev(){
+    if (cur > 0) setCur(cur - 1, true);
+  }
+  lines.forEach(function(el, i){
+    el.addEventListener('click', function(){ setCur(i, false); });
+    el.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setCur(i, false); }
+    });
+  });
+
+  /* 复制 */
+  function toast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 1600);
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, btn, label){
+    function ok(){
+      toast('已复制' + (label ? '：' + label : ''));
+      if (btn) {
+        if (!btn.dataset.orig) btn.dataset.orig = btn.textContent;
+        btn.classList.add('done');
+        if (btn.classList.contains('sm')) btn.textContent = '已复制 ✓';
+        setTimeout(function(){
+          btn.classList.remove('done');
+          if (btn.classList.contains('sm') && btn.dataset.orig) btn.textContent = btn.dataset.orig;
+        }, 1500);
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok).catch(function(){
+        if (fallbackCopy(text)) ok(); else toast('复制失败，请手动选中');
+      });
+    } else {
+      if (fallbackCopy(text)) ok(); else toast('复制失败，请手动选中');
+    }
+  }
+  document.getElementById('copyAll').addEventListener('click', function(){
+    var text = lines.map(function(l){ return l.querySelector('.tx').textContent.trim(); }).join('\n');
+    copyText(text, this, '全稿 10 句');
+  });
+
+  /* 全屏提词 */
+  var prompterBtn = document.getElementById('prompterBtn');
+  function enterPrompter(){
+    body.classList.add('prompter');
+    prompterBtn.textContent = '退出提词';
+    if (cur < 0) cur = 0;
+    window.scrollTo(0, 0);
+    paint(false);
+    try {
+      if (document.documentElement.requestFullscreen) {
+        var p = document.documentElement.requestFullscreen();
+        if (p && p.catch) p.catch(function(){});
+      }
+    } catch (e) {}
+    setTimeout(function(){ paint(true); }, 60);
+  }
+  function exitPrompter(){
+    body.classList.remove('prompter');
+    prompterBtn.textContent = '全屏提词';
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+    } catch (e) {}
+    paint(false);
+  }
+  prompterBtn.addEventListener('click', function(){
+    if (body.classList.contains('prompter')) exitPrompter(); else enterPrompter();
+    try { prompterBtn.blur(); } catch (e) {}
+  });
+  document.addEventListener('fullscreenchange', function(){
+    if (!document.fullscreenElement && body.classList.contains('prompter')) {
+      body.classList.remove('prompter');
+      prompterBtn.textContent = '全屏提词';
+      paint(false);
+    }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') {
+      if (body.classList.contains('prompter')) { exitPrompter(); }
+      return;
+    }
+    if (!body.classList.contains('prompter')) return;
+    if (e.key === ' ' || e.key === 'Spacebar' || e.key === 'ArrowDown' || e.key === 'PageDown') {
+      e.preventDefault(); next();
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+      e.preventDefault(); prev();
+    }
+  });
+  document.getElementById('hudPrev').addEventListener('click', function(){ prev(); });
+  document.getElementById('hudNext').addEventListener('click', function(){ next(); });
+
+  paint(false);
+})();
+</script>
+</body>
+</html>
